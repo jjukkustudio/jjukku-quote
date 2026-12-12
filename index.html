@@ -142,7 +142,9 @@
   }
   .feat:active{background:var(--warm-fill)}
   @media (hover:hover){ .feat:hover{border-color:color-mix(in srgb,var(--ink) 22%,var(--line));background:color-mix(in srgb,var(--ink) 2%,var(--card))} }
-  .feat .ico{font-size:15.5px;line-height:1}
+  .feat .ico{display:inline-flex;width:16px;height:16px;flex:none;color:var(--ink);opacity:.85}
+  .feat svg{width:16px;height:16px}
+  .rlbl,.btn-dice,.empty .sub{filter:grayscale(1)}
 
   .more{
     display:block;width:100%;margin:10px 0 2px;padding:13px 0;
@@ -452,10 +454,10 @@
       <section class="cat">
         <h2 class="cat-h">기능</h2>
         <div class="feats" id="feats">
-          <button class="feat" type="button" data-go="random"><span class="ico" aria-hidden="true">🎲</span>랜덤 어록</button>
-          <button class="feat" type="button" data-go="vs"><span class="ico" aria-hidden="true">⚖️</span>단어 VS</button>
-          <button class="feat" type="button" data-go="top"><span class="ico" aria-hidden="true">💬</span>말버릇 TOP 5</button>
-          <button class="feat" type="button" data-go="verify"><span class="ico" aria-hidden="true">✅</span>채널 인증</button>
+          <button class="feat" type="button" data-go="random"><span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><rect x="2.4" y="2.4" width="11.2" height="11.2" rx="3.2" stroke="currentColor" stroke-width="1.5"/><circle cx="5.7" cy="5.7" r="1.05" fill="currentColor"/><circle cx="10.3" cy="10.3" r="1.05" fill="currentColor"/><circle cx="8" cy="8" r="1.05" fill="currentColor"/></svg></span>랜덤 어록</button>
+          <button class="feat" type="button" data-go="vs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 6.1h9.3M9.7 3.9l2.2 2.2-2.2 2.2"/><path d="M13.4 9.9H4.1M6.3 7.7 4.1 9.9l2.2 2.2"/></svg></span>단어 VS</button>
+          <button class="feat" type="button" data-go="top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 8.6c0 2.6-2.4 4.7-5.4 4.7-.6 0-1.2-.1-1.7-.2L3.1 14l.6-2.4C2.8 10.6 2.2 9.2 2.2 8.6c0-2.6 2.4-4.7 5.4-4.7s5.8 2.1 5.8 4.7z"/><circle cx="5.8" cy="8.6" r=".85" fill="currentColor" stroke="none"/><circle cx="8" cy="8.6" r=".85" fill="currentColor" stroke="none"/><circle cx="10.2" cy="8.6" r=".85" fill="currentColor" stroke="none"/></svg></span>말버릇 TOP 5</button>
+          <button class="feat" type="button" data-go="verify"><span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.6"/><path d="M5.6 8.2l1.7 1.7 3.2-3.5"/></svg></span>채널 인증</button>
         </div>
       </section>
     </div>
@@ -1360,7 +1362,7 @@
     var nv = 0;
     BASE.forEach(function(c){ nv += (DB.stats[c.ch] ? DB.stats[c.ch].videos : 0); });
     var names = BASE.map(function(c){ return c.name; }).join(", ");
-    el.textContent = "🐙 쭈꾸미가 " + names + " 공개 영상 " + nv + "편에서 모은 대사 " + cards.length.toLocaleString() + "문장";
+    el.textContent = "쭈꾸미가 " + names + " 공개 영상 " + nv + "편에서 모은 대사 " + cards.length.toLocaleString() + "문장";
   }
 
   function boot(){
