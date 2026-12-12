@@ -1,4 +1,6 @@
-# Jjukku Quote
+# 쭈꾸위키
+
+> 공식 인증 유튜버 대사 아카이브 · by Jjukku Studio
 
 유튜브에서 실제로 들은 대사를 **초 단위 타임스탬프**와 함께 찾아 주는 사이트입니다.
 지금은 침착맨 채널의 공개 영상 **10편 / 실제 자막 2,932문장**이 들어 있고,
@@ -6,7 +8,7 @@
 
 - 사이트: https://jjukkustudio.github.io/jjukku-quote/
 - 저장소: https://github.com/jjukkustudio/jjukku-quote
-- 만든 곳: Jjukku Studio
+- 만든 곳: Jjukku Studio (Jjukku Quote 프로젝트)
 
 ## 화면
 
