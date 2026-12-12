@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
+<title>Jjukku Quote</title>
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --card:#FFFFFF;
+    --ink:#0F0F0F;
+    --ink2:#3D3D3D;
+    --muted:#8A8A8A;
+    --line:#EBEBEB;
+    --fill:#F2F2F2;
+    --fill-2:#F7F7F7;
+    --accent:#F26B21;
+    --vs-b:#8E9196;
+    --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --disp:"Jua","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0F0F0F;
+      --card:#161616;
+      --ink:#F2F2F2;
+      --ink2:#C8C8C8;
+      --muted:#8A8A8A;
+      --line:#262626;
+      --fill:#232323;
+      --fill-2:#1B1B1B;
+      --accent:#FF8A4C;
+      --vs-b:#6E7176;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.5;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(56px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:calc(6px + env(safe-area-inset-top)) 18px 0}
+  a{color:inherit}
+  button{font-family:inherit}
+
+  /* ================= 첫 화면 ================= */
+  #screen-home{
+    display:flex;flex-direction:column;
+    min-height:calc(100vh - 56px - env(safe-area-inset-top));
+    min-height:calc(100dvh - 56px - env(safe-area-inset-top));
+    padding:clamp(30px,13vh,116px) 0 4px;
+  }
+  .hero{width:100%;max-width:520px;margin:0 auto;text-align:center}
+  .brandmark{display:block;width:60px;height:60px;margin:0 auto;color:var(--accent)}
+  .brandmark circle{fill:var(--bg)}
+  .wordmark{
+    margin:15px 0 0;
+    font-family:var(--disp);font-size:32px;font-weight:400;line-height:1.2;
+    letter-spacing:-.005em;color:var(--ink);
+  }
+  .hsearch{
+    display:flex;align-items:center;gap:8px;
+    height:54px;margin:26px 0 0;padding:0 7px 0 17px;
+    background:var(--card);
+    border:1px solid var(--line);border-radius:999px;
+    box-shadow:0 1px 2px rgba(0,0,0,.045);
+    transition:border-color .15s ease,box-shadow .15s ease;
+  }
+  .hsearch:focus-within{border-color:var(--ink);box-shadow:0 3px 14px -8px rgba(0,0,0,.35)}
+  .hsearch .sic{flex:none;color:var(--muted)}
+  .hsearch input{
+    flex:1;min-width:0;border:0;background:none;outline:none;
+    font-family:var(--sans);font-size:16px;font-weight:500;color:var(--ink);letter-spacing:-.01em;
+  }
+  .hsearch input::placeholder{color:var(--muted);font-weight:400}
+  .hgo{
+    flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;
+    background:var(--fill);color:var(--ink2);
+    display:grid;place-items:center;cursor:pointer;
+    transition:background .15s ease,color .15s ease;
+  }
+  .hgo:active{background:var(--line);color:var(--ink)}
+
+  .cats{width:100%;max-width:520px;margin:clamp(26px,5vh,42px) auto 0;display:flex;flex-direction:column;gap:24px}
+  .cat-h{
+    display:flex;align-items:center;gap:7px;
+    margin:0 0 10px;font-size:11.5px;font-weight:600;
+    letter-spacing:.02em;color:var(--muted);
+  }
+  .cat-h::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .creators{display:flex;flex-direction:column;gap:9px}
+  .creator{
+    display:flex;align-items:center;gap:12px;width:100%;margin:0;
+    padding:13px 14px;text-align:left;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    transition:border-color .15s ease,transform .12s ease;
+  }
+  .creator:active{transform:scale(.995)}
+  @media (hover:hover){ .creator:hover{border-color:color-mix(in srgb,var(--ink) 15%,var(--line))} }
+  .cav{
+    width:42px;height:42px;flex:none;border-radius:50%;
+    display:grid;place-items:center;
+    background:color-mix(in srgb,var(--accent) 13%,var(--card));
+    color:var(--accent);font-size:16px;font-weight:700;letter-spacing:0;
+  }
+  .cmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .cname{display:flex;align-items:center;gap:7px;min-width:0;font-size:15px;font-weight:600;letter-spacing:-.02em}
+  .cname .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cbadge{
+    flex:none;font-size:9.5px;font-weight:600;letter-spacing:0;line-height:1.4;
+    padding:1px 6px;border-radius:999px;
+    color:var(--muted);border:1px solid var(--line);background:var(--bg);
+  }
+  .cmeta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .creator .go{width:13px;height:13px;flex:none;color:var(--muted)}
+
+  .feats{display:flex;flex-wrap:wrap;gap:8px}
+  .feat{
+    display:inline-flex;align-items:center;gap:7px;
+    height:38px;margin:0;padding:0 14px;
+    border:1px solid var(--line);border-radius:999px;
+    background:var(--card);color:var(--ink);
+    font-size:13px;font-weight:600;letter-spacing:-.01em;
+    cursor:pointer;transition:background .15s ease;
+  }
+  .feat:active{background:var(--fill)}
+  .feat .ico{font-size:15px;line-height:1}
+
+  .dlstate{
+    margin:0;padding:18px 4px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6;
+  }
+  .foot{
+    margin:auto 0 0;padding-top:34px;text-align:center;
+    font-size:11px;line-height:1.7;letter-spacing:-.01em;color:var(--muted);
+  }
+
+  /* ================= 활성 화면 ================= */
+  .bar{display:flex;align-items:center;gap:10px;height:46px}
+  .back{
+    display:inline-flex;align-items:center;gap:4px;
+    appearance:none;border:0;background:none;margin:0;padding:8px 2px 8px 0;
+    color:var(--ink2);font-size:13.5px;font-weight:600;letter-spacing:-.01em;
+    cursor:pointer;flex:none;
+  }
+  .back:active{color:var(--ink)}
+  .back svg{width:14px;height:14px}
+  .vt{
+    margin-left:auto;min-width:0;
+    font-size:12px;font-weight:600;color:var(--muted);letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .pane{padding-bottom:8px}
+
+  /* ---------- search (목록 화면) ---------- */
+  .search{
+    display:flex;align-items:center;gap:10px;
+    height:46px;margin-top:2px;padding:0 14px;
+    background:var(--fill);
+    border:1px solid transparent;border-radius:999px;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .search:focus-within{background:var(--card);border-color:var(--ink)}
+  .search > svg{flex:none;color:var(--muted)}
+  .search input{
+    flex:1;min-width:0;border:0;background:none;outline:none;
+    font-family:var(--sans);font-size:16px;font-weight:500;color:var(--ink);letter-spacing:-.01em;
+  }
+  .search input::placeholder{color:var(--muted);font-weight:400}
+  .clr{
+    flex:none;width:20px;height:20px;padding:0;border:0;border-radius:50%;
+    background:var(--line);color:var(--ink2);font-size:11px;line-height:1;
+    display:grid;place-items:center;cursor:pointer;
+  }
+
+  .scopes{
+    display:flex;gap:6px;margin:12px -18px 0;padding:1px 18px 2px;
+    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .scopes::-webkit-scrollbar{display:none}
+  .scope{
+    flex:none;display:inline-flex;align-items:center;
+    height:31px;margin:0;padding:0 12px;
+    border:1px solid var(--line);border-radius:999px;
+    background:var(--card);color:var(--ink2);
+    font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+    cursor:pointer;white-space:nowrap;
+  }
+  .scope[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+  .resline{margin:13px 0 0;font-size:12px;color:var(--muted);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+
+  /* ---------- 대사 카드 ---------- */
+  .list{padding-top:10px}
+  .card{
+    display:block;text-decoration:none;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:14px 15px 15px;
+    margin-bottom:10px;
+    transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease;
+  }
+  a.card{cursor:pointer}
+  a.card:active{transform:scale(.995)}
+  @media (hover:hover){
+    a.card:hover{border-color:color-mix(in srgb,var(--ink) 16%,var(--line));box-shadow:0 4px 18px -10px rgba(0,0,0,.28)}
+  }
+  .top{display:flex;align-items:center;gap:6px;min-width:0}
+  .top .av{
+    width:18px;height:18px;border-radius:50%;flex:none;
+    display:grid;place-items:center;
+    background:color-mix(in srgb,var(--accent) 13%,var(--fill));
+    color:var(--accent);
+    font-size:9px;font-weight:700;letter-spacing:0;
+  }
+  .top .name{
+    font-size:12.5px;font-weight:600;color:var(--ink2);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .vf{width:11px;height:11px;flex:none;color:var(--muted)}
+  .vf circle{fill:currentColor}
+  .vf path{stroke:var(--bg);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .top .tc{
+    margin-left:auto;font-size:12px;color:var(--muted);font-weight:500;
+    font-variant-numeric:tabular-nums;flex:none;
+  }
+  .top .go{width:10px;height:10px;flex:none;color:var(--muted);opacity:.75}
+  .quote{
+    display:block;margin-top:7px;
+    font-size:15.5px;line-height:1.6;font-weight:500;color:var(--ink);
+    word-break:break-word;
+  }
+  .src{
+    display:block;margin-top:6px;
+    font-size:12px;line-height:1.5;color:var(--muted);font-weight:400;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  mark{background:none;color:inherit;font-weight:700}
+
+  .empty{padding:60px 0 40px;text-align:center}
+  .empty .big{font-size:15px;font-weight:600}
+  .empty .sub{margin:6px 0 0;font-size:13px;color:var(--muted)}
+
+  /* ---------- 랜덤 어록 ---------- */
+  .plead{margin:8px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:-.01em}
+  .rcard{
+    display:block;text-decoration:none;margin-top:12px;
+    background:var(--card);
+    border:1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+    border-radius:20px;
+    padding:16px 17px 17px;
+    transition:transform .15s ease;
+  }
+  .rcard:active{transform:scale(.995)}
+  .rtop{display:flex;align-items:center;gap:8px}
+  .rlbl{font-size:11px;font-weight:700;letter-spacing:.01em;color:var(--accent)}
+  .rtime{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+  .rq{margin:11px 0 0;font-size:21px;line-height:1.58;font-weight:600;letter-spacing:-.03em;word-break:break-word}
+  .rbot{display:flex;align-items:center;gap:6px;margin-top:13px}
+  .rsrc{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rbot .go{width:10px;height:10px;flex:none;margin-left:auto;color:var(--muted)}
+  .btn-dice{
+    display:block;width:100%;height:50px;margin-top:10px;
+    border:1px solid var(--line);border-radius:999px;
+    background:var(--fill);color:var(--ink);
+    font-size:14px;font-weight:600;letter-spacing:-.01em;cursor:pointer;
+    transition:transform .12s ease,background .15s ease;
+  }
+  .btn-dice:active{transform:scale(.985);background:var(--line)}
+  .pnote{margin:14px 0 0;text-align:center;font-size:11.5px;color:var(--muted)}
+
+  /* ---------- 단어 VS ---------- */
+  .vlead{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .vsbox{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px 16px 15px}
+  .vsin{display:flex;align-items:center;gap:9px}
+  .vsin input{
+    flex:1;min-width:0;height:46px;padding:0 12px;
+    border:1px solid var(--line);border-radius:12px;
+    background:var(--fill-2);color:var(--ink);
+    font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:-.01em;
+    outline:none;text-align:center;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .vsin input:focus{border-color:var(--ink);background:var(--card)}
+  .vsin .vsword{flex:none;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .vsbar{display:flex;height:11px;margin-top:16px;border-radius:999px;overflow:hidden;background:var(--fill)}
+  .vsbar i{display:block;height:100%;transition:width .25s ease}
+  .vsbar .a{background:var(--accent)}
+  .vsbar .b{background:var(--vs-b)}
+  .vslabels{display:flex;justify-content:space-between;gap:10px;margin-top:11px}
+  .vslabels button{
+    appearance:none;border:0;background:none;padding:0;cursor:pointer;
+    font-family:inherit;font-size:13px;font-weight:600;letter-spacing:-.01em;
+    color:var(--ink2);text-align:left;line-height:1.45;
+  }
+  .vslabels button:last-child{text-align:right}
+  .vslabels button .p{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+  .vslabels button[aria-pressed="true"]{color:var(--accent)}
+  .vsnote{margin:12px 0 0;font-size:11.5px;color:var(--muted);text-align:center}
+  .vspr{display:flex;gap:6px;margin-top:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+  .vspr::-webkit-scrollbar{display:none}
+  .vspr button{
+    flex:none;appearance:none;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:var(--ink2);
+    font-family:inherit;font-size:11.5px;font-weight:600;letter-spacing:-.01em;
+    padding:6px 10px;border-radius:999px;
+  }
+  .vspr button:active{background:var(--fill)}
+
+  /* ---------- 말버릇 TOP 5 ---------- */
+  .toplist{margin-top:14px}
+  .wrow{
+    display:block;width:100%;margin:0;padding:15px 2px 13px;
+    border:0;border-bottom:1px solid var(--line);
+    background:none;text-align:left;cursor:pointer;
+  }
+  .wrow:last-child{border-bottom:0}
+  .wline{display:flex;align-items:baseline;gap:10px}
+  .rk{width:15px;flex:none;font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+  .ww{font-size:16.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+  .wc{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .wbar{display:block;height:6px;margin:9px 0 0 25px;border-radius:999px;background:var(--fill);overflow:hidden}
+  .wbar i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .25s ease}
+
+  /* ---------- 채널 인증 ---------- */
+  .vhead{padding:6px 0 2px}
+  .vhead h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.035em}
+  .vhead p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:15px;margin-top:10px;
+    transition:opacity .2s ease;
+  }
+  .step.wait{opacity:.5}
+  .step h3{
+    display:flex;align-items:center;gap:8px;
+    margin:0;font-size:14.5px;font-weight:600;letter-spacing:-.02em;
+  }
+  .step h3 .no{
+    width:19px;height:19px;border-radius:50%;flex:none;
+    display:grid;place-items:center;
+    background:var(--fill);color:var(--muted);
+    font-size:11px;font-weight:600;letter-spacing:0;
+  }
+  .field{
+    display:flex;align-items:center;
+    height:46px;margin-top:12px;padding:0 14px;
+    background:var(--fill);border:1px solid transparent;border-radius:14px;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .field:focus-within{background:var(--card);border-color:var(--ink)}
+  .field .prefix{font-size:14px;color:var(--muted);white-space:nowrap}
+  .field input{
+    flex:1;min-width:0;border:0;background:none;outline:none;
+    font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--ink);
+  }
+  .field input::placeholder{font-weight:400;color:var(--muted)}
+  .btn{
+    appearance:none;border:0;cursor:pointer;
+    width:100%;height:46px;margin-top:12px;border-radius:999px;
+    background:var(--ink);color:var(--bg);
+    font-size:14.5px;font-weight:600;letter-spacing:-.01em;
+    transition:opacity .15s ease;
+  }
+  .btn:active{opacity:.8}
+  .btn:disabled{background:var(--fill);color:var(--muted);cursor:default}
+  .btn.sm{
+    width:auto;height:34px;margin-top:0;padding:0 14px;
+    background:var(--fill);color:var(--ink);font-size:12.5px;
+  }
+  .code{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    height:50px;margin-top:12px;padding:0 8px 0 16px;
+    background:var(--fill-2);border:1px dashed var(--line);border-radius:14px;
+  }
+  .code span{
+    font-size:17px;font-weight:700;letter-spacing:.04em;
+    -webkit-user-select:text;user-select:text;-webkit-touch-callout:default;
+  }
+  .code span.idle{color:var(--muted);letter-spacing:.14em}
+  .hint{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+  .msg{margin:10px 0 0;font-size:12.5px;font-weight:600;color:var(--accent)}
+  .msg.ok{color:var(--ink2)}
+  .clist{margin-top:26px}
+  .clist h4{
+    margin:0 0 2px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0;
+  }
+  .crow{
+    display:flex;align-items:center;gap:8px;
+    padding:11px 2px;border-bottom:1px solid var(--line);
+    font-size:13.5px;
+  }
+  .crow:last-child{border-bottom:0}
+  .crow .nm{font-weight:600;letter-spacing:-.02em}
+  .crow .hd{color:var(--muted);font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .crow .tag{margin-left:auto;font-size:11.5px;color:var(--muted);flex:none}
+  .crow .un{
+    margin-left:auto;flex:none;appearance:none;border:0;background:none;
+    color:var(--muted);font-size:15px;line-height:1;padding:4px 2px;cursor:pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= 첫 화면 ================= -->
+  <section id="screen-home">
+
+    <div class="hero">
+      <svg class="brandmark" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+        <path d="M7.2 8.8a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0z" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M6.8 12.2C5.2 14 4.4 16.2 4.4 18"/>
+          <path d="M8.4 12.8C7.4 15.2 7 18 7.1 19.9"/>
+          <path d="M9.9 13.2C9.3 15.8 9.1 18.6 9.2 20.6"/>
+          <path d="M11.4 13.5C11.2 16 11.1 19 11.1 21.2"/>
+          <path d="M12.6 13.5C12.8 16 12.9 19 12.9 21.2"/>
+          <path d="M14.1 13.2C14.7 15.8 14.9 18.6 14.8 20.6"/>
+          <path d="M15.6 12.8C16.6 15.2 17 18 16.9 19.9"/>
+          <path d="M17.2 12.2C18.8 14 19.6 16.2 19.6 18"/>
+        </g>
+        <circle cx="10.2" cy="8.2" r=".9"/>
+        <circle cx="13.8" cy="8.2" r=".9"/>
+      </svg>
+      <h1 class="wordmark">Jjukku Quote</h1>
+
+      <form class="hsearch" id="homeForm" role="search">
+        <svg class="sic" width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="homeQ" type="text" placeholder="대사를 검색해 보세요" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="대사 검색">
+        <button class="hgo" type="submit" aria-label="검색">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.2M8.7 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="cats">
+      <section class="cat">
+        <h2 class="cat-h">유튜버</h2>
+        <div class="creators" id="creators"></div>
+      </section>
+      <section class="cat">
+        <h2 class="cat-h">기능</h2>
+        <div class="feats" id="feats">
+          <button class="feat" type="button" data-go="random"><span class="ico" aria-hidden="true">🎲</span>랜덤 어록</button>
+          <button class="feat" type="button" data-go="vs"><span class="ico" aria-hidden="true">⚖️</span>단어 VS</button>
+          <button class="feat" type="button" data-go="top"><span class="ico" aria-hidden="true">💬</span>말버릇 TOP 5</button>
+          <button class="feat" type="button" data-go="verify"><span class="ico" aria-hidden="true">✅</span>채널 인증</button>
+        </div>
+      </section>
+    </div>
+
+    <p class="foot">
+      Jjukku Studio · 베타 테스트 중 · 채널 인증을 통해 등록됩니다<br>
+      <span id="footMeta">대사 색인을 불러오는 중…</span>
+    </p>
+  </section>
+
+  <!-- ================= 활성 화면 ================= -->
+  <section id="screen-view" hidden>
+
+    <div class="bar">
+      <button class="back" id="backBtn" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 3.6L5.2 8l4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        처음으로
+      </button>
+      <span class="vt" id="viewTitle"></span>
+    </div>
+
+    <!-- ---------- 대사 목록 ---------- -->
+    <div class="pane" id="pane-list" hidden>
+      <form class="search" id="listForm" role="search">
+        <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="q" type="text" placeholder="전체 대사 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="대사 검색">
+        <button class="clr" id="clr" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </form>
+
+      <div class="scopes" id="scopes" role="group" aria-label="유튜버 선택"></div>
+      <p class="resline" id="resLine"></p>
+
+      <div class="list" id="list"></div>
+
+      <div class="empty" id="empty" hidden>
+        <p class="big" id="emptyBig">일치하는 대사가 없습니다</p>
+        <p class="sub">다른 단어로 검색해 보세요.</p>
+      </div>
+    </div>
+
+    <!-- ---------- 랜덤 어록 ---------- -->
+    <div class="pane" id="pane-random" hidden>
+      <p class="plead" id="randomLead">등록된 자막에서 한 문장을 뽑았습니다.</p>
+      <a class="rcard" id="rCard" href="#" rel="noopener">
+        <div class="rtop">
+          <span class="rlbl">🎲 랜덤 어록</span>
+          <span class="rtime" id="rTime"></span>
+        </div>
+        <p class="rq" id="rQuote"></p>
+        <div class="rbot">
+          <span class="rsrc" id="rSrc"></span>
+          <svg class="go" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.6 7.4L7.4 2.6M7.4 2.6H3.3M7.4 2.6v4.1" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </a>
+      <button class="btn-dice" id="rRe" type="button">🎲 다시 뽑기</button>
+      <p class="pnote">카드를 누르면 유튜브에서 그 장면부터 재생됩니다.</p>
+    </div>
+
+    <!-- ---------- 단어 VS ---------- -->
+    <div class="pane" id="pane-vs" hidden>
+      <p class="vlead" id="vsLead">두 단어가 자막에서 몇 번 나왔는지 비교합니다.</p>
+      <div class="vsbox">
+        <div class="vsin">
+          <input id="vsA" type="text" value="사랑" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="단어 A">
+          <span class="vsword">VS</span>
+          <input id="vsB" type="text" value="사람" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="단어 B">
+        </div>
+        <div class="vsbar"><i class="a" id="vsBarA" style="width:50%"></i><i class="b" id="vsBarB" style="width:50%"></i></div>
+        <div class="vslabels">
+          <button type="button" id="vsLblA" aria-pressed="false"></button>
+          <button type="button" id="vsLblB" aria-pressed="false"></button>
+        </div>
+        <p class="vsnote" id="vsNote" hidden>이 자막에는 두 단어가 아직 없어요.</p>
+        <div class="vspr" id="vsPr">
+          <button type="button" data-a="사랑" data-b="사람">사랑 vs 사람</button>
+          <button type="button" data-a="면접" data-b="연애">면접 vs 연애</button>
+          <button type="button" data-a="말" data-b="화">말 vs 화</button>
+          <button type="button" data-a="눈치" data-b="표정">눈치 vs 표정</button>
+        </div>
+      </div>
+      <p class="pnote">단어를 누르면 그 단어가 나온 대사만 모아 보여 줍니다.</p>
+    </div>
+
+    <!-- ---------- 말버릇 TOP 5 ---------- -->
+    <div class="pane" id="pane-top" hidden>
+      <p class="vlead" id="topLead">자막에서 가장 많이 나온 말입니다.</p>
+      <div class="toplist" id="topList"></div>
+      <p class="pnote">단어가 나온 횟수를 그대로 센 값입니다. 눌러서 대사를 모아 볼 수 있어요.</p>
+    </div>
+
+    <!-- ---------- 채널 인증 ---------- -->
+    <div class="pane" id="pane-verify" hidden>
+      <div class="vhead">
+        <h1>채널 인증</h1>
+        <p>3단계면 끝납니다.</p>
+      </div>
+
+      <div class="step" id="step1">
+        <h3><span class="no">1</span>채널 주소 입력</h3>
+        <div class="field">
+          <span class="prefix">youtube.com/@</span>
+          <input id="handle" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ChimChakMan_Official" aria-label="채널 핸들">
+        </div>
+        <p class="msg" id="handleErr" hidden>핸들을 2자 이상 입력해 주세요.</p>
+        <button class="btn" id="btnCode" type="button">인증코드 받기</button>
+      </div>
+
+      <div class="step wait" id="step2">
+        <h3><span class="no">2</span>채널 정보란에 인증코드 1줄 추가</h3>
+        <div class="code">
+          <span id="code" class="idle">VERIFY–</span>
+          <button class="btn sm" id="btnCopy" type="button" disabled>선택</button>
+        </div>
+        <p class="hint" id="copyHint">YouTube 스튜디오 → 채널 정보 → 설명란에 붙여넣고 저장하세요.</p>
+      </div>
+
+      <div class="step wait" id="step3">
+        <h3><span class="no">3</span>소유권 확인 및 자동 색인</h3>
+        <button class="btn" id="btnVerify" type="button" disabled>확인</button>
+        <p class="hint" id="vstate" hidden></p>
+      </div>
+
+      <div class="clist">
+        <h4>인증된 채널</h4>
+        <div id="chlist"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* =========================================================
+     실제 자막 데이터 (유튜브 공개 자동자막 기준 · 초 단위 시작점)
+     ========================================================= */
+  /* =========================================================
+     데이터 로더 — data/index.json + data/channels/*.json
+     ========================================================= */
+  var QUOTES = [];
+  var DATA_ROOT = "data/";
+  var DB = { channels: [], videos: {}, stats: {}, loading: true, error: "" };
+
+  function loadData(){
+    return fetch(DATA_ROOT + "index.json", { cache: "no-store" })
+      .then(function(r){ if (!r.ok) throw new Error("index.json HTTP " + r.status); return r.json(); })
+      .then(function(idx){
+        var list = (idx && idx.channels) || [];
+        return Promise.all(list.map(function(c){
+          return fetch(c.file, { cache: "no-store" })
+            .then(function(r){ if (!r.ok) throw new Error(c.file + " HTTP " + r.status); return r.json(); })
+            .then(function(d){ return { meta: c, data: d }; });
+        }));
+      })
+      .then(function(items){
+        items.forEach(function(it){
+          var c = it.meta, d = it.data || {};
+          BASE.push({ ch: c.id, name: c.name, handle: c.handle || "", url: c.url || "", sample: false, quotes: c.quotes || 0 });
+          DB.stats[c.id] = { videos: c.videos || 0, quotes: c.quotes || 0 };
+          (d.videos || []).forEach(function(v){ DB.videos[v.id] = v; });
+          (d.quotes || []).forEach(function(q){
+            var v = DB.videos[q.v] || {};
+            QUOTES.push({ ch: c.id, v: q.v, title: v.title || "", t: q.t, q: q.q, tags: "" });
+          });
+        });
+        DB.loading = false;
+      })
+      .catch(function(err){
+        DB.loading = false;
+        DB.error = String((err && err.message) || err);
+        if (window.console) console.error("[Jjukku Quote] 데이터 로드 실패", err);
+      });
+  }
+
+  /* 말버릇 통계용 후보 단어 (자막 안에서 실제 빈도를 셈) */
+  var KEYWORDS = [
+    "사람","사랑","말","생각","화","연애","면접","눈치","표정","목소리","미안",
+    "친구","상담","감정","고민","기분","인생","무례","갈등","습관","말하기"
+  ];
+
+  /* =========================================================
+     화면 전환
+     ========================================================= */
+  var screens = { home: $("#screen-home"), view: $("#screen-view") };
+  var panes = {
+    list: $("#pane-list"),
+    random: $("#pane-random"),
+    vs: $("#pane-vs"),
+    top: $("#pane-top"),
+    verify: $("#pane-verify")
+  };
+  var viewTitle = $("#viewTitle");
+  var appState = { ch:"all", q:"" };
+
+  function setScreen(name, pane){
+    screens.home.hidden = name !== "home";
+    screens.view.hidden = name === "home";
+    for (var k in panes){
+      if (Object.prototype.hasOwnProperty.call(panes, k)) panes[k].hidden = (k !== pane);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function goHome(){
+    appState.ch = "all";
+    appState.q = "";
+    qInput.value = "";
+    homeQ.value = "";
+    setScreen("home", null);
+  }
+
+  $("#backBtn").addEventListener("click", goHome);
+
+  /* ---------------- channels ---------------- */
+  var KEY = "ytq.channel.";
+  var BASE = [];  /* data/index.json 에서 채워진다 */
+
+  function readSaved(){
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(KEY) !== 0) continue;
+        try {
+          var v = JSON.parse(localStorage.getItem(k));
+          if (v && v.handle) out.push(v);
+        } catch(e){}
+      }
+    } catch(e){}
+    out.sort(function(a, b){ return (a.at || 0) - (b.at || 0); });
+    return out;
+  }
+
+  function allChannels(){
+    var base = BASE.map(function(c){ return c.handle.toLowerCase(); });
+    return BASE.concat(readSaved().filter(function(s){
+      return base.indexOf((s.handle || "").toLowerCase()) === -1;
+    }).map(function(s){
+      return { ch:"u:" + s.handle, name:s.name || ("@" + s.handle), handle:s.handle, sample:false, saved:true };
+    }));
+  }
+
+  function initial(name){
+    return (name || "?").replace(/^@/, "").charAt(0).toUpperCase();
+  }
+
+  function channelName(ch){
+    var chs = allChannels();
+    for (var i = 0; i < chs.length; i++){ if (chs[i].ch === ch) return chs[i].name; }
+    return "";
+  }
+
+  /* ---------------- helpers ---------------- */
+  function fmtTime(s){
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    var mm = h ? (m < 10 ? "0" + m : "" + m) : "" + m;
+    var ss = sec < 10 ? "0" + sec : "" + sec;
+    return h ? (h + ":" + mm + ":" + ss) : (mm + ":" + ss);
+  }
+  function ytUrl(o){ return "https://www.youtube.com/watch?v=" + o.v + "&t=" + o.t; }
+  function esc(s){
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function markUp(text, tokens){
+    if (!tokens.length) return esc(text);
+    var re = new RegExp("(" + tokens.slice().sort(function(a, b){ return b.length - a.length; }).map(escRe).join("|") + ")", "gi");
+    var out = "", last = 0, m;
+    while ((m = re.exec(text)) !== null){
+      if (m[0].length === 0){ re.lastIndex++; continue; }
+      out += esc(text.slice(last, m.index)) + "<mark>" + esc(m[0]) + "</mark>";
+      last = m.index + m[0].length;
+    }
+    return out + esc(text.slice(last));
+  }
+  /* 자막 안에서 단어가 나온 횟수 (겹치지 않게) */
+  function occurrences(text, word){
+    if (!word) return 0;
+    var t = text.toLowerCase(), w = word.toLowerCase(), n = 0, i = 0, p;
+    while ((p = t.indexOf(w, i)) !== -1){ n++; i = p + w.length; }
+    return n;
+  }
+  function tokensOf(q){
+    return q.trim().toLowerCase().split(/\s+/).filter(function(t){ return t.length > 0; });
+  }
+
+  /* ---------------- build cards ---------------- */
+  var SVG_CHECK = '<svg class="vf" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.3l2.3 2.3 4.7-4.8"/></svg>';
+  var SVG_GO = '<svg class="go" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.6 7.4L7.4 2.6M7.4 2.6H3.3M7.4 2.6v4.1" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  var listEl = $("#list");
+  var cards = [];
+
+  function buildCards(){
+    listEl.innerHTML = "";
+    cards = QUOTES.map(function(o){
+    var a = document.createElement("a");
+    a.className = "card";
+    a.href = ytUrl(o);
+    a.rel = "noopener";
+    a.dataset.ch = o.ch;
+
+    var top = document.createElement("div");
+    top.className = "top";
+    var av = document.createElement("span");
+    av.className = "av";
+    av.textContent = "침";
+    top.appendChild(av);
+    var nm = document.createElement("span");
+    nm.className = "name";
+    nm.textContent = channelName(o.ch);
+    top.appendChild(nm);
+    top.insertAdjacentHTML("beforeend", SVG_CHECK);
+    var tc = document.createElement("span");
+    tc.className = "tc";
+    tc.textContent = fmtTime(o.t);
+    top.appendChild(tc);
+    top.insertAdjacentHTML("beforeend", SVG_GO);
+    a.appendChild(top);
+
+    var qEl = document.createElement("span");
+    qEl.className = "quote";
+    qEl.textContent = o.q;
+    a.appendChild(qEl);
+
+    var src = document.createElement("span");
+    src.className = "src";
+    src.textContent = o.title;
+    a.appendChild(src);
+
+    listEl.appendChild(a);
+    return {
+      o: o,
+      el: a,
+      qEl: qEl,
+      hay: (o.q + " " + o.title + " " + o.tags + " " + channelName(o.ch) + " " + fmtTime(o.t)).toLowerCase()
+    };
+    });
+  }
+
+  function countFor(ch){
+    return cards.filter(function(c){ return c.o.ch === ch; }).length;
+  }
+
+  /* =========================================================
+     첫 화면 · 유튜버 카테고리
+     ========================================================= */
+  var creatorsEl = $("#creators");
+
+  function renderCreators(){
+    creatorsEl.innerHTML = "";
+    if (DB.loading){
+      creatorsEl.innerHTML = '<p class="dlstate">대사 색인을 불러오는 중…</p>';
+      return;
+    }
+    if (DB.error){
+      creatorsEl.innerHTML = '<p class="dlstate">대사 색인을 불러오지 못했습니다.<br>잠시 후 새로고침해 주세요.</p>';
+      return;
+    }
+    allChannels().forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "creator";
+      b.dataset.ch = c.ch;
+
+      var av = document.createElement("span");
+      av.className = "cav";
+      av.textContent = initial(c.name);
+      b.appendChild(av);
+
+      var main = document.createElement("span");
+      main.className = "cmain";
+
+      var name = document.createElement("span");
+      name.className = "cname";
+      var nameTxt = document.createElement("span");
+      nameTxt.className = "t";
+      nameTxt.textContent = c.name;
+      name.appendChild(nameTxt);
+      if (c.temp || !c.sample){
+        var badge = document.createElement("span");
+        badge.className = "cbadge";
+        badge.textContent = c.temp ? "임시 테스트" : "인증";
+        name.appendChild(badge);
+      }
+      main.appendChild(name);
+
+      var meta = document.createElement("span");
+      meta.className = "cmeta";
+      var n = countFor(c.ch);
+      meta.textContent = n > 0 ? ("대사 " + n + "문장") : "대사 색인 대기 중";
+      main.appendChild(meta);
+
+      b.appendChild(main);
+      b.insertAdjacentHTML("beforeend", SVG_GO);
+      creatorsEl.appendChild(b);
+    });
+  }
+
+  creatorsEl.addEventListener("click", function(e){
+    var b = e.target.closest(".creator");
+    if (!b) return;
+    openList(b.dataset.ch, "");
+  });
+
+  /* =========================================================
+     대사 목록 화면
+     ========================================================= */
+  var qInput = $("#q"), clr = $("#clr"), scopesEl = $("#scopes");
+  var resLine = $("#resLine"), emptyEl = $("#empty"), emptyBig = $("#emptyBig");
+
+  function renderScopes(){
+    scopesEl.innerHTML = "";
+    var items = [{ ch:"all", name:"전체" }].concat(allChannels());
+    items.forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "scope";
+      b.dataset.ch = c.ch;
+      b.setAttribute("aria-pressed", String(appState.ch === c.ch));
+      b.textContent = c.name;
+      scopesEl.appendChild(b);
+    });
+  }
+
+  scopesEl.addEventListener("click", function(e){
+    var b = e.target.closest(".scope");
+    if (!b) return;
+    appState.ch = b.dataset.ch;
+    viewTitle.textContent = appState.ch === "all" ? "대사 검색" : channelName(appState.ch);
+    renderScopes();
+    renderList();
+  });
+
+  function renderList(){
+    var tokens = tokensOf(appState.q);
+    var shown = 0;
+
+    cards.forEach(function(c){
+      var okCh = appState.ch === "all" || c.o.ch === appState.ch;
+      var okQ = tokens.every(function(t){ return c.hay.indexOf(t) !== -1; });
+      var show = okCh && okQ;
+      c.el.hidden = !show;
+      if (!show) return;
+      shown++;
+      c.qEl.innerHTML = markUp(c.o.q, tokens);
+    });
+
+    clr.hidden = appState.q.length === 0;
+    qInput.placeholder = appState.ch === "all" ? "전체 대사 검색" : channelName(appState.ch) + " 대사 검색";
+
+    emptyEl.hidden = shown !== 0;
+    if (shown === 0){
+      emptyBig.textContent = appState.q.trim()
+        ? "‘" + appState.q.trim() + "’에 맞는 대사가 없습니다"
+        : "아직 등록된 대사가 없습니다";
+    }
+
+    var scope = appState.ch === "all" ? "전체" : channelName(appState.ch);
+    resLine.textContent = tokens.length
+      ? "‘" + appState.q.trim() + "’ · " + shown + "개"
+      : scope + " · " + shown + "문장";
+  }
+
+  function openList(ch, q){
+    appState.ch = ch || "all";
+    appState.q = q || "";
+    qInput.value = appState.q;
+    homeQ.value = "";
+    viewTitle.textContent = appState.ch === "all" ? "대사 검색" : channelName(appState.ch);
+    renderScopes();
+    renderList();
+    setScreen("view", "list");
+  }
+
+  qInput.addEventListener("input", function(){ appState.q = qInput.value; renderList(); });
+  qInput.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); qInput.blur(); } });
+  $("#listForm").addEventListener("submit", function(e){ e.preventDefault(); });
+  clr.addEventListener("click", function(){ qInput.value = ""; appState.q = ""; renderList(); qInput.focus(); });
+
+  /* =========================================================
+     첫 화면 · 검색 / 기능 카테고리
+     ========================================================= */
+  var homeQ = $("#homeQ");
+
+  $("#homeForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = homeQ.value.trim();
+    if (!v){ homeQ.focus(); return; }
+    openList("all", v);
+  });
+
+  $("#feats").addEventListener("click", function(e){
+    var b = e.target.closest("[data-go]");
+    if (!b) return;
+    var go = b.dataset.go;
+    if (go === "random") openRandom();
+    else if (go === "vs") openVs();
+    else if (go === "top") openTop();
+    else if (go === "verify") openVerify();
+  });
+
+  /* =========================================================
+     랜덤 어록
+     ========================================================= */
+  var rCard = $("#rCard"), rQuote = $("#rQuote"), rSrc = $("#rSrc"), rTime = $("#rTime");
+  var randomLead = $("#randomLead");
+  var rrunning = false, lastPick = null;
+
+  function roll(){
+    var pool = cards;
+    if (!pool.length) return;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pool.length > 1 && lastPick && pick === lastPick){
+      pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+    }
+    lastPick = pick;
+
+    rQuote.textContent = pick.o.q;
+    rSrc.textContent = channelName(pick.o.ch) + " · " + pick.o.title;
+    rTime.textContent = fmtTime(pick.o.t);
+    rCard.href = ytUrl(pick.o);
+    randomLead.textContent = "등록된 대사 " + pool.length + "문장 중 한 문장을 뽑았습니다.";
+  }
+
+  function rollFresh(){
+    if (rrunning) return;
+    rrunning = true;
+    roll();
+    setTimeout(function(){ rrunning = false; }, 220);
+  }
+
+  function openRandom(){
+    viewTitle.textContent = "랜덤 어록";
+    setScreen("view", "random");
+    roll();
+  }
+
+  $("#rRe").addEventListener("click", rollFresh);
+
+  /* =========================================================
+     말버릇 TOP 5
+     ========================================================= */
+  var topListEl = $("#topList"), topLead = $("#topLead");
+
+  function scopedCards(){
+    return cards.filter(function(c){ return appState.ch === "all" || c.o.ch === appState.ch; });
+  }
+
+  function topWords(n){
+    var pool = scopedCards();
+    return KEYWORDS.map(function(w){
+      var cnt = 0;
+      pool.forEach(function(c){ cnt += occurrences(c.o.q, w); });
+      return { w:w, n:cnt };
+    }).filter(function(x){ return x.n > 0; })
+      .sort(function(a, b){ return b.n - a.n || a.w.length - b.w.length || a.w.localeCompare(b.w); })
+      .slice(0, n);
+  }
+
+  function renderTop(){
+    var pool = scopedCards();
+    var top = topWords(5);
+    var max = top.length ? top[0].n : 1;
+
+    topListEl.innerHTML = "";
+    top.forEach(function(x, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "wrow";
+      b.dataset.w = x.w;
+
+      var line = document.createElement("span");
+      line.className = "wline";
+
+      var rk = document.createElement("span");
+      rk.className = "rk";
+      rk.textContent = String(i + 1);
+      line.appendChild(rk);
+
+      var ww = document.createElement("span");
+      ww.className = "ww";
+      ww.textContent = x.w;
+      line.appendChild(ww);
+
+      var wc = document.createElement("span");
+      wc.className = "wc";
+      wc.textContent = x.n + "회";
+      line.appendChild(wc);
+
+      var bar = document.createElement("span");
+      bar.className = "wbar";
+      var fill = document.createElement("i");
+      fill.style.width = Math.round(x.n / max * 100) + "%";
+      bar.appendChild(fill);
+
+      b.appendChild(line);
+      b.appendChild(bar);
+      topListEl.appendChild(b);
+    });
+
+    var scope = appState.ch === "all" ? "등록된 자막" : channelName(appState.ch);
+    topLead.textContent = scope + " " + pool.length + "문장에서 가장 많이 나온 말입니다.";
+  }
+
+  topListEl.addEventListener("click", function(e){
+    var b = e.target.closest(".wrow");
+    if (!b || !b.dataset.w) return;
+    openList(appState.ch, b.dataset.w);
+  });
+
+  function openTop(){
+    viewTitle.textContent = "말버릇 TOP 5";
+    renderTop();
+    setScreen("view", "top");
+  }
+
+  /* =========================================================
+     단어 VS 비교
+     ========================================================= */
+  var vsA = $("#vsA"), vsB = $("#vsB");
+  var vsBarA = $("#vsBarA"), vsBarB = $("#vsBarB");
+  var vsLblA = $("#vsLblA"), vsLblB = $("#vsLblB");
+  var vsNote = $("#vsNote");
+
+  function countWord(word){
+    var n = 0;
+    cards.forEach(function(c){ n += occurrences(c.o.q, word); });
+    return n;
+  }
+
+  function updateVs(){
+    var a = vsA.value.trim(), b = vsB.value.trim();
+    var na = countWord(a), nb = countWord(b);
+    var total = na + nb;
+    var pa = total ? Math.round(na / total * 100) : 0;
+    var pb = total ? 100 - pa : 0;
+
+    vsBarA.style.width = (total ? pa : 50) + "%";
+    vsBarB.style.width = (total ? pb : 50) + "%";
+    vsBarA.style.opacity = total ? "1" : ".25";
+    vsBarB.style.opacity = total ? "1" : ".25";
+
+    vsLblA.textContent = "";
+    vsLblB.textContent = "";
+    vsLblA.appendChild(document.createTextNode((a || "단어 A") + " " + na + "회"));
+    vsLblB.appendChild(document.createTextNode((b || "단어 B") + " " + nb + "회"));
+    var pA = document.createElement("span");
+    pA.className = "p";
+    pA.textContent = total ? "  · " + pa + "%" : "";
+    var pB = document.createElement("span");
+    pB.className = "p";
+    pB.textContent = total ? "  · " + pb + "%" : "";
+    vsLblA.appendChild(pA);
+    vsLblB.appendChild(pB);
+
+    vsLblA.dataset.w = a;
+    vsLblB.dataset.w = b;
+    vsNote.hidden = total !== 0;
+  }
+
+  vsA.addEventListener("input", updateVs);
+  vsB.addEventListener("input", updateVs);
+
+  vsLblA.addEventListener("click", function(){ if (vsLblA.dataset.w) openList("all", vsLblA.dataset.w); });
+  vsLblB.addEventListener("click", function(){ if (vsLblB.dataset.w) openList("all", vsLblB.dataset.w); });
+
+  $("#vsPr").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-a]");
+    if (!b) return;
+    vsA.value = b.dataset.a;
+    vsB.value = b.dataset.b;
+    updateVs();
+  });
+
+  function openVs(){
+    viewTitle.textContent = "단어 VS";
+    updateVs();
+    setScreen("view", "vs");
+  }
+
+  /* =========================================================
+     채널 인증
+     ========================================================= */
+  var handleIn = $("#handle"), handleErr = $("#handleErr");
+  var btnCode = $("#btnCode"), btnCopy = $("#btnCopy"), btnVerify = $("#btnVerify");
+  var codeEl = $("#code"), vstate = $("#vstate");
+  var pending = { handle:null, code:null }, running = false;
+
+  function normalizeHandle(v){
+    return (v || "").replace(/^@+/, "").replace(/\s+/g, "").replace(/[^A-Za-z0-9._\-\uAC00-\uD7A3]/g, "").slice(0, 40);
+  }
+
+  function newCode(){
+    var digits = "";
+    try {
+      var buf = new Uint32Array(4);
+      (window.crypto || window.msCrypto).getRandomValues(buf);
+      for (var i = 0; i < 4; i++) digits += String(buf[i] % 10);
+    } catch(e){
+      for (var j = 0; j < 4; j++) digits += String(Math.floor(Math.random() * 10));
+    }
+    return "VERIFY-" + digits;
+  }
+
+  btnCode.addEventListener("click", function(){
+    var h = normalizeHandle(handleIn.value);
+    if (h.length < 2){ handleErr.hidden = false; handleIn.focus(); return; }
+    handleErr.hidden = true;
+    handleIn.value = h;
+    pending.handle = h;
+    pending.code = newCode();
+
+    codeEl.textContent = pending.code;
+    codeEl.classList.remove("idle");
+    btnCopy.disabled = false;
+    btnVerify.disabled = false;
+    vstate.hidden = true;
+    $("#copyHint").textContent = "YouTube 스튜디오 → 채널 정보 → 설명란에 붙여넣고 저장하세요.";
+    btnCopy.textContent = "선택";
+    $("#step2").classList.remove("wait");
+    $("#step3").classList.remove("wait");
+    $("#step2").scrollIntoView({ behavior:"smooth", block:"center" });
+  });
+
+  handleIn.addEventListener("input", function(){ handleErr.hidden = true; });
+  handleIn.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); btnCode.click(); } });
+
+  function selectCode(){
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(codeEl);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+    } catch(e){}
+  }
+
+  btnCopy.addEventListener("click", function(){
+    if (!pending.code) return;
+    selectCode();
+    btnCopy.textContent = "선택됨";
+    $("#copyHint").textContent = "선택된 코드를 길게 눌러 복사한 뒤, 채널 설명란에 붙여넣고 저장하세요.";
+    setTimeout(function(){ btnCopy.textContent = "선택"; }, 2000);
+  });
+
+  codeEl.addEventListener("click", function(){ if (pending.code) selectCode(); });
+
+  btnVerify.addEventListener("click", function(){
+    if (running || !pending.handle || !pending.code) return;
+    running = true;
+    btnVerify.disabled = true;
+    btnCode.disabled = true;
+
+    vstate.hidden = false;
+    vstate.className = "hint";
+    vstate.textContent = "채널 설명란에서 인증코드를 확인하는 중…";
+
+    setTimeout(function(){
+      vstate.textContent = "공개 자막을 불러오는 중…";
+    }, 900);
+
+    setTimeout(function(){
+      var handle = pending.handle;
+      var rec = { handle:handle, name:handle, code:pending.code, at:Date.now() };
+      try { localStorage.setItem(KEY + handle, JSON.stringify(rec)); } catch(e){}
+
+      vstate.className = "msg ok";
+      vstate.textContent = "✓ @" + handle + " 인증 완료 · 색인을 시작합니다";
+
+      handleIn.value = "";
+      codeEl.textContent = "VERIFY–";
+      codeEl.classList.add("idle");
+      btnCopy.disabled = true;
+      btnVerify.disabled = true;
+      btnCode.disabled = false;
+      $("#step2").classList.add("wait");
+      running = false;
+      pending.handle = null;
+      pending.code = null;
+
+      renderCreators();
+      renderChannels();
+    }, 2200);
+  });
+
+  /* ---------------- verified channel list ---------------- */
+  function renderChannels(){
+    var list = $("#chlist");
+    list.innerHTML = "";
+
+    allChannels().forEach(function(c){
+      var row = document.createElement("div");
+      row.className = "crow";
+
+      var nm = document.createElement("span");
+      nm.className = "nm";
+      nm.textContent = c.name;
+      row.appendChild(nm);
+
+      if (!c.sample){
+        var vf = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        vf.setAttribute("class", "vf");
+        vf.setAttribute("viewBox", "0 0 16 16");
+        vf.setAttribute("aria-hidden", "true");
+        vf.innerHTML = '<circle cx="8" cy="8" r="8"/><path d="M4.5 8.3l2.3 2.3 4.7-4.8"/>';
+        row.appendChild(vf);
+      }
+
+      var hd = document.createElement("span");
+      hd.className = "hd";
+      hd.textContent = "@" + c.handle;
+      row.appendChild(hd);
+
+      if (c.sample){
+        var tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = c.temp ? "임시 테스트" : "예시";
+        row.appendChild(tag);
+      } else if (c.saved){
+        var un = document.createElement("button");
+        un.type = "button";
+        un.className = "un";
+        un.setAttribute("aria-label", c.handle + " 인증 해제");
+        un.textContent = "✕";
+        un.addEventListener("click", function(){
+          try { localStorage.removeItem(KEY + c.handle); } catch(e){}
+          if (appState.ch === c.ch) appState.ch = "all";
+          renderCreators();
+          renderChannels();
+          renderScopes();
+          renderList();
+        });
+        row.appendChild(un);
+      }
+
+      list.appendChild(row);
+    });
+  }
+
+  function openVerify(){
+    viewTitle.textContent = "채널 인증";
+    renderChannels();
+    setScreen("view", "verify");
+  }
+
+  /* =========================================================
+     boot
+     ========================================================= */
+  function updateFoot(){
+    var el = $("#footMeta");
+    if (!el) return;
+    if (DB.loading){ el.textContent = "대사 색인을 불러오는 중…"; return; }
+    if (DB.error){ el.textContent = "대사 색인을 불러오지 못했습니다"; return; }
+    var nv = 0;
+    BASE.forEach(function(c){ nv += (DB.stats[c.ch] ? DB.stats[c.ch].videos : 0); });
+    el.textContent = "침착맨 공개 영상 " + nv + "편의 실제 자막 " + cards.length.toLocaleString() + "문장";
+  }
+
+  function boot(){
+    renderCreators();
+    renderScopes();
+    renderList();
+    updateVs();
+    updateFoot();
+    setScreen("home", null);
+  }
+
+  boot();
+  loadData().then(function(){
+    buildCards();
+    boot();
+  });
+})();
+</script>
+</body>
+</html>

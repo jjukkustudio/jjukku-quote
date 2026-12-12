@@ -1,0 +1,14 @@
+{
+ "updated": "2026-12-12T15:38:41Z",
+ "channels": [
+  {
+   "id": "chimchakman",
+   "name": "침착맨",
+   "handle": "ChimChakMan_Official",
+   "url": "https://www.youtube.com/@ChimChakMan_Official",
+   "file": "data/channels/chimchakman.json",
+   "videos": 10,
+   "quotes": 2932
+  }
+ ]
+}
