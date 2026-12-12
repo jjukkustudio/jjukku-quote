@@ -19,10 +19,10 @@
     --line:#EBEBEB;
     --fill:#F2F2F2;
     --fill-2:#F7F7F7;
-    --accent:#FF7A45;
-    --accent-deep:#E85D2A;
-    --warm-fill:#FFF3EC;
-    --vs-b:#8E9196;
+    --accent:#111111;
+    --accent-deep:#24292f;
+    --warm-fill:#f4f4f5;
+    --vs-b:#9aa0a6;
     --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
     --disp:"Jua","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
   }
@@ -36,9 +36,9 @@
       --line:#262626;
       --fill:#232323;
       --fill-2:#1B1B1B;
-      --accent:#FF9463;
-      --accent-deep:#FFA87C;
-      --warm-fill:#2B1A12;
+      --accent:#F2F2F2;
+      --accent-deep:#FFFFFF;
+      --warm-fill:#24292f;
       --vs-b:#6E7176;
     }
   }
@@ -67,9 +67,10 @@
     padding:clamp(30px,13vh,116px) 0 4px;
   }
   .hero{width:100%;max-width:520px;margin:0 auto;text-align:center}
-  .mascot{display:block;width:auto;height:78px;max-width:100%;margin:0 auto;object-fit:contain}
+  .mascot{display:block;width:auto;height:52px;max-width:100%;margin:0 auto;object-fit:contain}
+  @media (prefers-color-scheme: dark){ .mascot{filter:invert(1)} }
   .wordmark{
-    margin:9px 0 0;
+    margin:13px 0 0;
     font-family:var(--disp);font-size:32px;font-weight:400;line-height:1.2;
     letter-spacing:-.005em;color:var(--ink);
   }
@@ -81,7 +82,7 @@
     box-shadow:0 1px 2px rgba(0,0,0,.045);
     transition:border-color .15s ease,box-shadow .15s ease;
   }
-  .hsearch:focus-within{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 4px 18px -9px color-mix(in srgb,var(--accent) 45%,transparent)}
+  .hsearch:focus-within{border-color:color-mix(in srgb,var(--ink) 45%,var(--line));box-shadow:0 4px 18px -10px rgba(0,0,0,.28)}
   .hsearch .sic{flex:none;color:var(--muted)}
   .hsearch input{
     flex:1;min-width:0;border:0;background:none;outline:none;
@@ -94,7 +95,7 @@
     display:grid;place-items:center;cursor:pointer;
     transition:background .15s ease,color .15s ease;
   }
-  .hgo:active{background:color-mix(in srgb,var(--accent) 22%,var(--warm-fill));color:var(--accent-deep)}
+  .hgo:active{background:color-mix(in srgb,var(--ink) 12%,var(--warm-fill));color:var(--accent-deep)}
 
   .cats{width:100%;max-width:520px;margin:clamp(26px,5vh,42px) auto 0;display:flex;flex-direction:column;gap:24px}
   .cat-h{
@@ -112,12 +113,12 @@
     transition:border-color .15s ease,transform .12s ease,background .15s ease;
   }
   .creator:active{transform:scale(.995)}
-  @media (hover:hover){ .creator:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--line));background:color-mix(in srgb,var(--accent) 3%,var(--card))} }
+  @media (hover:hover){ .creator:hover{border-color:color-mix(in srgb,var(--ink) 22%,var(--line));background:color-mix(in srgb,var(--ink) 2%,var(--card))} }
   .cav{
     width:42px;height:42px;flex:none;border-radius:50%;
     display:grid;place-items:center;
-    background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 22%,var(--card)),color-mix(in srgb,var(--accent) 8%,var(--card)));
-    color:var(--accent-deep);font-size:16px;font-weight:700;letter-spacing:0;
+    background:var(--ink);
+    color:var(--bg);font-size:16px;font-weight:700;letter-spacing:0;
   }
   .cmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
   .cname{display:flex;align-items:center;gap:7px;min-width:0;font-size:15px;font-weight:600;letter-spacing:-.02em}
@@ -140,7 +141,7 @@
     cursor:pointer;transition:background .15s ease,border-color .15s ease;
   }
   .feat:active{background:var(--warm-fill)}
-  @media (hover:hover){ .feat:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--line));background:color-mix(in srgb,var(--accent) 3%,var(--card))} }
+  @media (hover:hover){ .feat:hover{border-color:color-mix(in srgb,var(--ink) 22%,var(--line));background:color-mix(in srgb,var(--ink) 2%,var(--card))} }
   .feat .ico{font-size:15.5px;line-height:1}
 
   .more{
@@ -226,14 +227,14 @@
   a.card{cursor:pointer}
   a.card:active{transform:scale(.995)}
   @media (hover:hover){
-    a.card:hover{border-color:color-mix(in srgb,var(--accent) 28%,var(--line));box-shadow:0 4px 18px -10px rgba(0,0,0,.28)}
+    a.card:hover{border-color:color-mix(in srgb,var(--ink) 20%,var(--line));box-shadow:0 4px 18px -10px rgba(0,0,0,.24)}
   }
   .top{display:flex;align-items:center;gap:6px;min-width:0}
   .top .av{
     width:18px;height:18px;border-radius:50%;flex:none;
     display:grid;place-items:center;
-    background:color-mix(in srgb,var(--accent) 13%,var(--fill));
-    color:var(--accent);
+    background:var(--ink);
+    color:var(--bg);
     font-size:9px;font-weight:700;letter-spacing:0;
   }
   .top .name{
@@ -269,14 +270,14 @@
   .rcard{
     display:block;text-decoration:none;margin-top:12px;
     background:var(--card);
-    border:1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+    border:1px solid color-mix(in srgb, var(--ink) 24%, var(--line));
     border-radius:24px;
     padding:16px 17px 17px;
     transition:transform .15s ease;
   }
   .rcard:active{transform:scale(.995)}
   .rtop{display:flex;align-items:center;gap:8px}
-  .rlbl{font-size:11px;font-weight:700;letter-spacing:.01em;color:var(--accent)}
+  .rlbl{font-size:11px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
   .rtime{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
   .rq{margin:11px 0 0;font-size:21px;line-height:1.58;font-weight:600;letter-spacing:-.03em;word-break:break-word}
   .rbot{display:flex;align-items:center;gap:6px;margin-top:13px}
@@ -318,7 +319,7 @@
   }
   .vslabels button:last-child{text-align:right}
   .vslabels button .p{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
-  .vslabels button[aria-pressed="true"]{color:var(--accent)}
+  .vslabels button[aria-pressed="true"]{color:var(--ink)}
   .vsnote{margin:12px 0 0;font-size:11.5px;color:var(--muted);text-align:center}
   .vspr{display:flex;gap:6px;margin-top:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
   .vspr::-webkit-scrollbar{display:none}
@@ -339,11 +340,11 @@
   }
   .wrow:last-child{border-bottom:0}
   .wline{display:flex;align-items:baseline;gap:10px}
-  .rk{width:15px;flex:none;font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+  .rk{width:15px;flex:none;font-size:12px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
   .ww{font-size:16.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
   .wc{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
   .wbar{display:block;height:6px;margin:9px 0 0 25px;border-radius:999px;background:var(--fill);overflow:hidden}
-  .wbar i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .25s ease}
+  .wbar i{display:block;height:100%;border-radius:999px;background:var(--ink);transition:width .25s ease}
 
   /* ---------- 채널 인증 ---------- */
   .vhead{padding:6px 0 2px}
@@ -402,7 +403,8 @@
   }
   .code span.idle{color:var(--muted);letter-spacing:.14em}
   .hint{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
-  .msg{margin:10px 0 0;font-size:12.5px;font-weight:600;color:var(--accent)}
+  .msg{margin:10px 0 0;font-size:12.5px;font-weight:600;color:#B42318}
+  @media (prefers-color-scheme: dark){ .msg{color:#F2938C} }
   .msg.ok{color:var(--ink2)}
   .clist{margin-top:26px}
   .clist h4{
@@ -430,7 +432,7 @@
   <section id="screen-home">
 
     <div class="hero">
-      <img class="mascot" src="assets/jjukku-mascot-sm.png" width="84" height="84" alt="쭈꾸미 캐릭터" decoding="async">
+      <img class="mascot" src="assets/jjukku-mascot-sm.png" width="136" height="52" alt="쭈꾸위키 로고" decoding="async">
       <h1 class="wordmark">쭈꾸위키</h1>
 
       <form class="hsearch" id="homeForm" role="search">
