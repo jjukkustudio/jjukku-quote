@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
 <title>쭈꾸위키 · 공식 인증 유튜버 대사 아카이브</title>
+<link rel="icon" type="image/png" href="assets/jjukku-favicon.png">
+<link rel="apple-touch-icon" href="assets/jjukku-favicon.png">
 <style>
   :root{
     --bg:#FFFFFF;
@@ -17,7 +19,9 @@
     --line:#EBEBEB;
     --fill:#F2F2F2;
     --fill-2:#F7F7F7;
-    --accent:#F26B21;
+    --accent:#FF7A45;
+    --accent-deep:#E85D2A;
+    --warm-fill:#FFF3EC;
     --vs-b:#8E9196;
     --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
     --disp:"Jua","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
@@ -32,7 +36,9 @@
       --line:#262626;
       --fill:#232323;
       --fill-2:#1B1B1B;
-      --accent:#FF8A4C;
+      --accent:#FF9463;
+      --accent-deep:#FFA87C;
+      --warm-fill:#2B1A12;
       --vs-b:#6E7176;
     }
   }
@@ -61,10 +67,9 @@
     padding:clamp(30px,13vh,116px) 0 4px;
   }
   .hero{width:100%;max-width:520px;margin:0 auto;text-align:center}
-  .brandmark{display:block;width:60px;height:60px;margin:0 auto;color:var(--accent)}
-  .brandmark circle{fill:var(--bg)}
+  .mascot{display:block;width:auto;height:78px;max-width:100%;margin:0 auto;object-fit:contain}
   .wordmark{
-    margin:15px 0 0;
+    margin:9px 0 0;
     font-family:var(--disp);font-size:32px;font-weight:400;line-height:1.2;
     letter-spacing:-.005em;color:var(--ink);
   }
@@ -76,7 +81,7 @@
     box-shadow:0 1px 2px rgba(0,0,0,.045);
     transition:border-color .15s ease,box-shadow .15s ease;
   }
-  .hsearch:focus-within{border-color:var(--ink);box-shadow:0 3px 14px -8px rgba(0,0,0,.35)}
+  .hsearch:focus-within{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 4px 18px -9px color-mix(in srgb,var(--accent) 45%,transparent)}
   .hsearch .sic{flex:none;color:var(--muted)}
   .hsearch input{
     flex:1;min-width:0;border:0;background:none;outline:none;
@@ -85,11 +90,11 @@
   .hsearch input::placeholder{color:var(--muted);font-weight:400}
   .hgo{
     flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;
-    background:var(--fill);color:var(--ink2);
+    background:var(--warm-fill);color:var(--accent);
     display:grid;place-items:center;cursor:pointer;
     transition:background .15s ease,color .15s ease;
   }
-  .hgo:active{background:var(--line);color:var(--ink)}
+  .hgo:active{background:color-mix(in srgb,var(--accent) 22%,var(--warm-fill));color:var(--accent-deep)}
 
   .cats{width:100%;max-width:520px;margin:clamp(26px,5vh,42px) auto 0;display:flex;flex-direction:column;gap:24px}
   .cat-h{
@@ -103,16 +108,16 @@
   .creator{
     display:flex;align-items:center;gap:12px;width:100%;margin:0;
     padding:13px 14px;text-align:left;cursor:pointer;
-    background:var(--card);border:1px solid var(--line);border-radius:18px;
-    transition:border-color .15s ease,transform .12s ease;
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    transition:border-color .15s ease,transform .12s ease,background .15s ease;
   }
   .creator:active{transform:scale(.995)}
-  @media (hover:hover){ .creator:hover{border-color:color-mix(in srgb,var(--ink) 15%,var(--line))} }
+  @media (hover:hover){ .creator:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--line));background:color-mix(in srgb,var(--accent) 3%,var(--card))} }
   .cav{
     width:42px;height:42px;flex:none;border-radius:50%;
     display:grid;place-items:center;
-    background:color-mix(in srgb,var(--accent) 13%,var(--card));
-    color:var(--accent);font-size:16px;font-weight:700;letter-spacing:0;
+    background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 22%,var(--card)),color-mix(in srgb,var(--accent) 8%,var(--card)));
+    color:var(--accent-deep);font-size:16px;font-weight:700;letter-spacing:0;
   }
   .cmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
   .cname{display:flex;align-items:center;gap:7px;min-width:0;font-size:15px;font-weight:600;letter-spacing:-.02em}
@@ -128,18 +133,19 @@
   .feats{display:flex;flex-wrap:wrap;gap:8px}
   .feat{
     display:inline-flex;align-items:center;gap:7px;
-    height:38px;margin:0;padding:0 14px;
+    height:40px;margin:0;padding:0 15px;
     border:1px solid var(--line);border-radius:999px;
     background:var(--card);color:var(--ink);
     font-size:13px;font-weight:600;letter-spacing:-.01em;
-    cursor:pointer;transition:background .15s ease;
+    cursor:pointer;transition:background .15s ease,border-color .15s ease;
   }
-  .feat:active{background:var(--fill)}
-  .feat .ico{font-size:15px;line-height:1}
+  .feat:active{background:var(--warm-fill)}
+  @media (hover:hover){ .feat:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--line));background:color-mix(in srgb,var(--accent) 3%,var(--card))} }
+  .feat .ico{font-size:15.5px;line-height:1}
 
   .more{
     display:block;width:100%;margin:10px 0 2px;padding:13px 0;
-    border:1px solid var(--line);border-radius:14px;background:var(--card);
+    border:1px solid var(--line);border-radius:18px;background:var(--card);
     color:var(--ink2);font-size:13.5px;font-weight:600;cursor:pointer;
   }
   .more:active{background:var(--fill)}
@@ -212,7 +218,7 @@
     display:block;text-decoration:none;
     background:var(--card);
     border:1px solid var(--line);
-    border-radius:16px;
+    border-radius:20px;
     padding:14px 15px 15px;
     margin-bottom:10px;
     transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease;
@@ -220,7 +226,7 @@
   a.card{cursor:pointer}
   a.card:active{transform:scale(.995)}
   @media (hover:hover){
-    a.card:hover{border-color:color-mix(in srgb,var(--ink) 16%,var(--line));box-shadow:0 4px 18px -10px rgba(0,0,0,.28)}
+    a.card:hover{border-color:color-mix(in srgb,var(--accent) 28%,var(--line));box-shadow:0 4px 18px -10px rgba(0,0,0,.28)}
   }
   .top{display:flex;align-items:center;gap:6px;min-width:0}
   .top .av{
@@ -264,7 +270,7 @@
     display:block;text-decoration:none;margin-top:12px;
     background:var(--card);
     border:1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
-    border-radius:20px;
+    border-radius:24px;
     padding:16px 17px 17px;
     transition:transform .15s ease;
   }
@@ -288,11 +294,11 @@
 
   /* ---------- 단어 VS ---------- */
   .vlead{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
-  .vsbox{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px 16px 15px}
+  .vsbox{margin-top:14px;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:16px 16px 15px}
   .vsin{display:flex;align-items:center;gap:9px}
   .vsin input{
     flex:1;min-width:0;height:46px;padding:0 12px;
-    border:1px solid var(--line);border-radius:12px;
+    border:1px solid var(--line);border-radius:14px;
     background:var(--fill-2);color:var(--ink);
     font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:-.01em;
     outline:none;text-align:center;
@@ -344,7 +350,7 @@
   .vhead h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.035em}
   .vhead p{margin:6px 0 0;font-size:13px;color:var(--muted)}
   .step{
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
     padding:15px;margin-top:10px;
     transition:opacity .2s ease;
   }
@@ -362,7 +368,7 @@
   .field{
     display:flex;align-items:center;
     height:46px;margin-top:12px;padding:0 14px;
-    background:var(--fill);border:1px solid transparent;border-radius:14px;
+    background:var(--fill);border:1px solid transparent;border-radius:16px;
     transition:background .15s ease,border-color .15s ease;
   }
   .field:focus-within{background:var(--card);border-color:var(--ink)}
@@ -388,7 +394,7 @@
   .code{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
     height:50px;margin-top:12px;padding:0 8px 0 16px;
-    background:var(--fill-2);border:1px dashed var(--line);border-radius:14px;
+    background:var(--fill-2);border:1px dashed var(--line);border-radius:16px;
   }
   .code span{
     font-size:17px;font-weight:700;letter-spacing:.04em;
@@ -424,26 +430,12 @@
   <section id="screen-home">
 
     <div class="hero">
-      <svg class="brandmark" viewBox="0 0 24 24" aria-hidden="true" fill="none">
-        <path d="M7.2 8.8a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0z" fill="currentColor"/>
-        <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-          <path d="M6.8 12.2C5.2 14 4.4 16.2 4.4 18"/>
-          <path d="M8.4 12.8C7.4 15.2 7 18 7.1 19.9"/>
-          <path d="M9.9 13.2C9.3 15.8 9.1 18.6 9.2 20.6"/>
-          <path d="M11.4 13.5C11.2 16 11.1 19 11.1 21.2"/>
-          <path d="M12.6 13.5C12.8 16 12.9 19 12.9 21.2"/>
-          <path d="M14.1 13.2C14.7 15.8 14.9 18.6 14.8 20.6"/>
-          <path d="M15.6 12.8C16.6 15.2 17 18 16.9 19.9"/>
-          <path d="M17.2 12.2C18.8 14 19.6 16.2 19.6 18"/>
-        </g>
-        <circle cx="10.2" cy="8.2" r=".9"/>
-        <circle cx="13.8" cy="8.2" r=".9"/>
-      </svg>
+      <img class="mascot" src="assets/jjukku-mascot-sm.png" width="84" height="84" alt="쭈꾸미 캐릭터" decoding="async">
       <h1 class="wordmark">쭈꾸위키</h1>
 
       <form class="hsearch" id="homeForm" role="search">
         <svg class="sic" width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <input id="homeQ" type="text" placeholder="대사를 검색해 보세요" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="대사 검색">
+        <input id="homeQ" type="text" placeholder="쭈꾸미한테 대사 물어보기…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="대사 검색">
         <button class="hgo" type="submit" aria-label="검색">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.2M8.7 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -468,7 +460,7 @@
 
     <p class="foot">
       쭈꾸위키 · 공식 인증 유튜버 대사 아카이브 · by Jjukku Studio<br>
-      <span id="footMeta">대사 색인을 불러오는 중…</span>
+      <span id="footMeta">쭈꾸미가 대사 색인을 불러오는 중…</span>
     </p>
   </section>
 
@@ -487,7 +479,7 @@
     <div class="pane" id="pane-list" hidden>
       <form class="search" id="listForm" role="search">
         <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <input id="q" type="text" placeholder="전체 대사 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="대사 검색">
+        <input id="q" type="text" placeholder="쭈꾸미한테 대사 물어보기…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="대사 검색">
         <button class="clr" id="clr" type="button" aria-label="검색어 지우기" hidden>✕</button>
       </form>
 
@@ -497,14 +489,14 @@
       <div class="list" id="list"></div>
 
       <div class="empty" id="empty" hidden>
-        <p class="big" id="emptyBig">일치하는 대사가 없습니다</p>
-        <p class="sub">다른 단어로 검색해 보세요.</p>
+        <p class="big" id="emptyBig">일치하는 대사가 없어요</p>
+        <p class="sub">다른 단어로 다시 물어봐 주세요 🐙</p>
       </div>
     </div>
 
     <!-- ---------- 랜덤 어록 ---------- -->
     <div class="pane" id="pane-random" hidden>
-      <p class="plead" id="randomLead">등록된 자막에서 한 문장을 뽑았습니다.</p>
+      <p class="plead" id="randomLead">쭈꾸미가 자막에서 한 문장을 뽑았어요.</p>
       <a class="rcard" id="rCard" href="#" rel="noopener">
         <div class="rtop">
           <span class="rlbl">🎲 랜덤 어록</span>
@@ -517,12 +509,12 @@
         </div>
       </a>
       <button class="btn-dice" id="rRe" type="button">🎲 다시 뽑기</button>
-      <p class="pnote">카드를 누르면 유튜브에서 그 장면부터 재생됩니다.</p>
+      <p class="pnote">카드를 누르면 유튜브에서 그 장면부터 재생돼요.</p>
     </div>
 
     <!-- ---------- 단어 VS ---------- -->
     <div class="pane" id="pane-vs" hidden>
-      <p class="vlead" id="vsLead">두 단어가 자막에서 몇 번 나왔는지 비교합니다.</p>
+      <p class="vlead" id="vsLead">두 단어가 자막에서 몇 번 나왔는지 비교해요.</p>
       <div class="vsbox">
         <div class="vsin">
           <input id="vsA" type="text" value="사랑" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="단어 A">
@@ -547,16 +539,16 @@
 
     <!-- ---------- 말버릇 TOP 5 ---------- -->
     <div class="pane" id="pane-top" hidden>
-      <p class="vlead" id="topLead">자막에서 가장 많이 나온 말입니다.</p>
+      <p class="vlead" id="topLead">자막에서 가장 많이 나온 말이에요.</p>
       <div class="toplist" id="topList"></div>
-      <p class="pnote">단어가 나온 횟수를 그대로 센 값입니다. 눌러서 대사를 모아 볼 수 있어요.</p>
+      <p class="pnote">단어가 나온 횟수를 그대로 센 값이에요. 눌러서 대사를 모아 볼 수 있어요.</p>
     </div>
 
     <!-- ---------- 채널 인증 ---------- -->
     <div class="pane" id="pane-verify" hidden>
       <div class="vhead">
         <h1>채널 인증</h1>
-        <p>3단계면 끝납니다.</p>
+        <p>3단계면 끝나요.</p>
       </div>
 
       <div class="step" id="step1">
@@ -848,11 +840,11 @@
   function renderCreators(){
     creatorsEl.innerHTML = "";
     if (DB.loading){
-      creatorsEl.innerHTML = '<p class="dlstate">대사 색인을 불러오는 중…</p>';
+      creatorsEl.innerHTML = '<p class="dlstate">쭈꾸미가 대사 색인을 불러오는 중…</p>';
       return;
     }
     if (DB.error){
-      creatorsEl.innerHTML = '<p class="dlstate">대사 색인을 불러오지 못했습니다.<br>잠시 후 새로고침해 주세요.</p>';
+      creatorsEl.innerHTML = '<p class="dlstate">대사 색인을 불러오지 못했어요.<br>잠시 후 새로고침해 주세요.</p>';
       return;
     }
     allChannels().forEach(function(c){
@@ -957,13 +949,13 @@
     renderMore(shown);
 
     clr.hidden = appState.q.length === 0;
-    qInput.placeholder = appState.ch === "all" ? "전체 대사 검색" : channelName(appState.ch) + " 대사 검색";
+    qInput.placeholder = appState.ch === "all" ? "쭈꾸미한테 대사 물어보기…" : channelName(appState.ch) + " 대사 물어보기…";
 
     emptyEl.hidden = shown !== 0;
     if (shown === 0){
       emptyBig.textContent = appState.q.trim()
-        ? "‘" + appState.q.trim() + "’에 맞는 대사가 없습니다"
-        : "아직 등록된 대사가 없습니다";
+        ? "‘" + appState.q.trim() + "’에 맞는 대사가 없어요"
+        : "아직 등록된 대사가 없어요";
     }
 
     var scope = appState.ch === "all" ? "전체" : channelName(appState.ch);
@@ -1031,7 +1023,7 @@
     rSrc.textContent = channelName(pick.o.ch) + " · " + pick.o.title;
     rTime.textContent = fmtTime(pick.o.t);
     rCard.href = ytUrl(pick.o);
-    randomLead.textContent = "등록된 대사 " + pool.length + "문장 중 한 문장을 뽑았습니다.";
+    randomLead.textContent = "등록된 대사 " + pool.length + "문장 중 한 문장을 뽑았어요.";
   }
 
   function rollFresh(){
@@ -1111,7 +1103,7 @@
     });
 
     var scope = appState.ch === "all" ? "등록된 자막" : channelName(appState.ch);
-    topLead.textContent = scope + " " + pool.length + "문장에서 가장 많이 나온 말입니다.";
+    topLead.textContent = scope + " " + pool.length + "문장에서 가장 많이 나온 말이에요.";
   }
 
   topListEl.addEventListener("click", function(e){
@@ -1361,12 +1353,12 @@
   function updateFoot(){
     var el = $("#footMeta");
     if (!el) return;
-    if (DB.loading){ el.textContent = "대사 색인을 불러오는 중…"; return; }
-    if (DB.error){ el.textContent = "대사 색인을 불러오지 못했습니다"; return; }
+    if (DB.loading){ el.textContent = "쭈꾸미가 대사 색인을 불러오는 중…"; return; }
+    if (DB.error){ el.textContent = "대사 색인을 불러오지 못했어요. 잠시 후 새로고침해 주세요."; return; }
     var nv = 0;
     BASE.forEach(function(c){ nv += (DB.stats[c.ch] ? DB.stats[c.ch].videos : 0); });
     var names = BASE.map(function(c){ return c.name; }).join(", ");
-    el.textContent = names + " 공개 영상 " + nv + "편의 실제 자막 " + cards.length.toLocaleString() + "문장";
+    el.textContent = "🐙 쭈꾸미가 " + names + " 공개 영상 " + nv + "편에서 모은 대사 " + cards.length.toLocaleString() + "문장";
   }
 
   function boot(){
