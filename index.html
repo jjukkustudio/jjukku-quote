@@ -137,6 +137,12 @@
   .feat:active{background:var(--fill)}
   .feat .ico{font-size:15px;line-height:1}
 
+  .more{
+    display:block;width:100%;margin:10px 0 2px;padding:13px 0;
+    border:1px solid var(--line);border-radius:14px;background:var(--card);
+    color:var(--ink2);font-size:13.5px;font-weight:600;cursor:pointer;
+  }
+  .more:active{background:var(--fill)}
   .dlstate{
     margin:0;padding:18px 4px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6;
   }
@@ -753,10 +759,25 @@
 
   var listEl = $("#list");
   var cards = [];
+  var LIST_CHUNK = 120;   /* 한 번에 화면에 붙이는 카드 수 */
+  var listLimit = LIST_CHUNK;
 
   function buildCards(){
     listEl.innerHTML = "";
+    listLimit = LIST_CHUNK;
     cards = QUOTES.map(function(o){
+      return {
+        o: o,
+        el: null,
+        qEl: null,
+        hay: (o.q + " " + o.title + " " + o.tags + " " + channelName(o.ch) + " " + fmtTime(o.t)).toLowerCase()
+      };
+    });
+  }
+
+  function ensureCard(c){
+    if (c.el) return c.el;
+    var o = c.o;
     var a = document.createElement("a");
     a.className = "card";
     a.href = ytUrl(o);
@@ -792,13 +813,27 @@
     a.appendChild(src);
 
     listEl.appendChild(a);
-    return {
-      o: o,
-      el: a,
-      qEl: qEl,
-      hay: (o.q + " " + o.title + " " + o.tags + " " + channelName(o.ch) + " " + fmtTime(o.t)).toLowerCase()
-    };
-    });
+    c.el = a;
+    c.qEl = qEl;
+    return a;
+  }
+
+  var moreBtn = null;
+
+  function renderMore(total){
+    if (!moreBtn){
+      moreBtn = document.createElement("button");
+      moreBtn.type = "button";
+      moreBtn.className = "more";
+      moreBtn.addEventListener("click", function(){
+        listLimit += LIST_CHUNK;
+        renderList();
+      });
+      if (listEl.parentNode) listEl.parentNode.insertBefore(moreBtn, listEl.nextSibling);
+    }
+    var rest = total - listLimit;
+    moreBtn.hidden = rest <= 0;
+    if (rest > 0) moreBtn.textContent = "더 보기 (" + rest.toLocaleString() + "개 남음)";
   }
 
   function countFor(ch){
@@ -897,17 +932,29 @@
 
   function renderList(){
     var tokens = tokensOf(appState.q);
-    var shown = 0;
+    var matched = [];
 
     cards.forEach(function(c){
       var okCh = appState.ch === "all" || c.o.ch === appState.ch;
       var okQ = tokens.every(function(t){ return c.hay.indexOf(t) !== -1; });
-      var show = okCh && okQ;
-      c.el.hidden = !show;
-      if (!show) return;
-      shown++;
-      c.qEl.innerHTML = markUp(c.o.q, tokens);
+      if (okCh && okQ){
+        matched.push(c);
+      } else if (c.el){
+        c.el.hidden = true;
+      }
     });
+
+    matched.forEach(function(c, i){
+      if (i < listLimit){
+        ensureCard(c).hidden = false;
+        c.qEl.innerHTML = markUp(c.o.q, tokens);
+      } else if (c.el){
+        c.el.hidden = true;
+      }
+    });
+
+    var shown = matched.length;
+    renderMore(shown);
 
     clr.hidden = appState.q.length === 0;
     qInput.placeholder = appState.ch === "all" ? "전체 대사 검색" : channelName(appState.ch) + " 대사 검색";
@@ -926,6 +973,7 @@
   }
 
   function openList(ch, q){
+    listLimit = LIST_CHUNK;
     appState.ch = ch || "all";
     appState.q = q || "";
     qInput.value = appState.q;
