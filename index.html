@@ -1365,7 +1365,8 @@
     if (DB.error){ el.textContent = "대사 색인을 불러오지 못했습니다"; return; }
     var nv = 0;
     BASE.forEach(function(c){ nv += (DB.stats[c.ch] ? DB.stats[c.ch].videos : 0); });
-    el.textContent = "침착맨 공개 영상 " + nv + "편의 실제 자막 " + cards.length.toLocaleString() + "문장";
+    var names = BASE.map(function(c){ return c.name; }).join(", ");
+    el.textContent = names + " 공개 영상 " + nv + "편의 실제 자막 " + cards.length.toLocaleString() + "문장";
   }
 
   function boot(){
