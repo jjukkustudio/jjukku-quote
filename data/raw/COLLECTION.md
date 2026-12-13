@@ -117,3 +117,9 @@ continuation 토큰으로 150편까지 목록(영상 ID·길이·공개 시점·
 - 목록에 150편까지 받아 뒀으니(`list_channel.py`) 아직 안 받은 영상은
   `python3 scripts/fetch_transcripts.py --list <목록.tsv> --grind 240` 로 이어서 받으면 된다.
 - 자동 자막이라 고유명사·숫자 받아쓰기 오류가 섞여 있다(예: '워런경'/'월런경').
+
+## 조회수 (2026-12-14 수집)
+
+- `scripts/fetch_views.py` 로 75편 시청 페이지의 `originalViewCount` 를 읽어 `data/raw/views.json` 에 저장.
+- 같은 값이 `data/raw/meta.json` 과 `data/channels/chimchakman.json` 의 `videos[].views` 에 들어 있다.
+- 공개일은 수집 당시 페이지 표기와 기존 `date` 가 75편 모두 일치했다. 조회수는 시시각각 늘어나므로 게임 화면에도 "2026-12-14 기준"으로 적는다.

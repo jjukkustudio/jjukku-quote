@@ -18,12 +18,14 @@
 | --- | --- | --- |
 | 1 | 대사 검색 | 문장·영상 제목·채널명·타임코드로 동시에 검색. 카드를 누르면 그 장면(`&t=초`)부터 재생 |
 | 2 | 랜덤 어록 | 색인된 대사 중 한 문장을 뽑고, 카드를 누르면 그 장면으로 이동 |
-| 3 | 단어 VS | 두 단어가 자막에서 몇 번 나왔는지 비율로 비교 (사랑 vs 사람 …) |
+| 3 | 조회수 VS | 영상 2편을 나란히 놓고 조회수가 더 높은 쪽을 고르는 10세트 게임. 고른 뒤에 실제 조회수가 공개 |
 | 4 | 말버릇 TOP 5 | 자막 전체에서 가장 많이 나온 말 순위(조사·대명사 제외) |
 | 5 | 대사 퀴즈 | 실제 자막 한 문장을 보여 주고 4지선다로 영상 맞히기. 정답을 고르면 그 타임스탬프로 이동 |
 | 6 | 어록 카드 | 검색·랜덤으로 찾은 대사를 1080×1350 모노크롬 인용구 카드 PNG로 저장·복사 |
 | 7 | 영상별 키워드 | 75편 중 한 편을 고르면 그 영상의 핵심 키워드 TOP 5와 주요 타임스탬프 목차 |
 | 8 | 인증 유튜버 · 신청 | 등록된 유튜버와 색인 영상·문장 수, 채널 인증 신청(코드 → 메일) |
+
+3번 아래 접어 둔 **직접 두 단어 비교**(자막에서 두 단어가 나온 횟수 비교)도 그대로 남아 있습니다.
 
 검색 결과 카드에는 **영상 제목**과 **`&t=초` 링크**가 함께 붙어서, 여러 영상 중
 원하는 장면을 바로 열 수 있습니다.
@@ -44,11 +46,13 @@
 index.html                 사이트 (HTML+CSS+JS 한 파일, 빌드 없음)
 data/index.json            채널 목록 (이름·핸들·영상 수·문장 수·데이터 경로)
 data/channels/*.json       채널별 색인 (영상 목록 + 대사 + 타임스탬프)
-data/raw/meta.json         채널/영상 메타데이터 (채널명, 영상 제목·길이·공개일)
+data/raw/meta.json         채널/영상 메타데이터 (채널명, 영상 제목·길이·공개일·조회수)
+data/raw/views.json        영상별 실제 조회수·공개일 수집 결과
 data/raw/<영상ID>.txt      원본 자막 텍스트 (초<TAB>문장)
 scripts/index_channel.py   자막 텍스트 → JSON 색인 스크립트
 scripts/fetch_transcripts.py  호스팅 자막 API로 data/raw/*.txt 대량 수집 + 문장 합치기
 scripts/list_channel.py    채널 영상 목록(길이·공개일·조회수) 수집
+scripts/fetch_views.py     영상별 실제 조회수를 시청 페이지에서 모아 views.json에 저장
 scripts/import_transcript_pdf.py  브라우저에서 저장한 스크립트 PDF → 자막 텍스트
 ```
 
@@ -59,7 +63,7 @@ scripts/import_transcript_pdf.py  브라우저에서 저장한 스크립트 PDF 
   "channel": { "id": "chimchakman", "name": "침착맨", "handle": "ChimChakMan_Official" },
   "format": 2,
   "videos": [{ "id": "NdwVhAfvXMc", "title": "각 시대를 빛낸 최고의 역주행곡은 무엇일까?",
-               "dur": 3293, "date": "2026-12-10", "quotes": 530 }],
+               "dur": 3293, "date": "2026-12-10", "quotes": 530, "views": 1345083 }],
   "quotes": [[0, 1281, "실제 자막 한 문장"]]
 }
 ```
@@ -85,6 +89,9 @@ python3 scripts/index_channel.py --videos KU6-OpnP0fY vQ4siKL73OU
 
 # 3) 이미 받아 둔 data/raw/*.txt 로 색인만 다시 만들기
 python3 scripts/index_channel.py --from-raw data/raw
+
+# 4) 영상별 실제 조회수 모으기 (조회수 VS 게임용, 이미 모은 편은 건너뜀)
+python3 scripts/fetch_views.py --sleep 0.8
 ```
 
 스크립트는 자막을 두 경로로 받습니다.

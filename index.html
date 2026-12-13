@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
 <title>mallog — 공식 인증 유튜버 대사 아카이브</title>
-<meta name="description" content="유튜버가 실제로 한 말을 초 단위 타임스탬프와 함께 찾아 주는 대사 검색 사이트. 랜덤 어록·단어 VS·말버릇 순위·대사 퀴즈·어록 카드·영상별 키워드까지.">
+<meta name="description" content="유튜버가 실제로 한 말을 초 단위 타임스탬프와 함께 찾아 주는 대사 검색 사이트. 랜덤 어록·조회수 VS·말버릇 순위·대사 퀴즈·어록 카드·영상별 키워드까지.">
 <link rel="icon" type="image/png" href="assets/jjukku-favicon.png">
 <link rel="apple-touch-icon" href="assets/jjukku-favicon.png">
 <style>
@@ -336,8 +336,111 @@
   .btn-dice.ghost{background:var(--card);border-color:var(--line);color:var(--ink2)}
   .pnote{margin:14px 0 0;text-align:center;font-size:11.5px;color:var(--muted)}
 
-  /* ---------- 단어 VS ---------- */
+  /* ---------- 조회수 VS ---------- */
   .vlead{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .vghead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:11px}
+  .vgprog{margin:0;font-size:12.5px;font-weight:700;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .vgmeta{flex:none;font-size:11px;font-weight:600;letter-spacing:-.01em;color:var(--muted);font-variant-numeric:tabular-nums}
+  .vgtrack{display:flex;gap:4px;margin-top:9px}
+  .vgtrack i{flex:1;height:4px;border-radius:999px;background:var(--fill);transition:background .2s ease}
+  .vgtrack i.now{background:color-mix(in srgb,var(--ink) 50%,var(--fill))}
+  .vgtrack i.on{background:var(--ink)}
+  .vgtrack i.off{background:color-mix(in srgb,var(--ink) 28%,var(--fill))}
+
+  .vgstage{margin-top:14px}
+  .vgpair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  @media (min-width:480px){ .vgpair{gap:14px} }
+  .vgcard{
+    appearance:none;position:relative;display:flex;flex-direction:column;
+    margin:0;padding:0;overflow:hidden;text-align:left;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    color:var(--ink);font-family:inherit;
+    transition:border-color .16s ease,transform .12s ease;
+  }
+  .vgcard:active{transform:scale(.985)}
+  @media (hover:hover){ .vgcard:not(.shown):hover{border-color:color-mix(in srgb,var(--ink) 26%,var(--line))} }
+  .vgpair.done .vgcard{cursor:default;transform:none}
+  .vgcard:disabled{cursor:default}
+  .vgthumb{position:relative;display:block;aspect-ratio:16/9;background:var(--fill);overflow:hidden}
+  .vgthumb img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .2s ease}
+  .vgthumb img.fail{opacity:0}
+  .vgbody{display:block;padding:10px 11px 11px}
+  .vgtitle{
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+    font-size:13px;font-weight:600;line-height:1.42;letter-spacing:-.025em;word-break:break-all;
+  }
+  .vgdate{display:block;margin-top:5px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .vgreveal{display:block;padding:0 11px 12px}
+  .vgviews{display:block;font-size:20px;font-weight:700;line-height:1.15;letter-spacing:-.045em;font-variant-numeric:tabular-nums;animation:vgpop .22s ease both}
+  .vgexact{display:block;margin-top:2px;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .vgbadge{
+    display:inline-flex;align-items:center;gap:3px;margin-top:7px;
+    padding:3px 8px 3px 7px;border-radius:999px;border:1px solid var(--line);
+    font-size:10.5px;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:var(--muted);
+  }
+  .vgbadge svg{width:7px;height:7px;flex:none}
+  .vgbadge.hi{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  @keyframes vgpop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .vgmark{
+    position:absolute;top:8px;right:8px;z-index:1;display:grid;place-items:center;
+    width:25px;height:25px;border-radius:50%;
+    background:var(--bg);border:1px solid var(--line);color:var(--ink);
+    opacity:0;transform:scale(.7);transition:opacity .18s ease,transform .18s ease;
+  }
+  .vgmark svg{width:13px;height:13px}
+  .vgcard.ok .vgmark{opacity:1;transform:none;background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .vgcard.no .vgmark{opacity:1;transform:none}
+  .vgcard.hi{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .vgcard.lo .vgthumb img{opacity:.5}
+  .vgcard.lo .vgtitle{color:var(--ink2)}
+  .vgvs{
+    position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;
+    display:grid;place-items:center;width:33px;height:33px;border-radius:50%;
+    background:var(--ink);color:var(--bg);
+    font-size:10px;font-weight:800;letter-spacing:.04em;
+    box-shadow:0 0 0 4px var(--bg);
+  }
+
+  .vgfeed{margin-top:13px;padding:0 2px}
+  .vgres{margin:0;font-size:13.5px;font-weight:600;line-height:1.5;letter-spacing:-.02em;color:var(--ink)}
+  .vgres b{font-weight:700}
+  .vgnote2{margin:4px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted)}
+  .vgnext{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:100%;height:50px;margin:13px 0 0;padding:0;border:0;border-radius:999px;cursor:pointer;
+    background:var(--ink);color:var(--bg);
+    font-family:inherit;font-size:14.5px;font-weight:600;letter-spacing:-.01em;
+    transition:opacity .15s ease;
+  }
+  .vgnext:active{opacity:.85}
+  .vgnext svg{width:13px;height:13px}
+
+  .vgdone{margin-top:14px;padding:26px 18px 20px;border:1px solid var(--line);border-radius:24px;background:var(--card);text-align:center;animation:vgpop .2s ease both}
+  .vgdnum{margin:0;font-size:52px;font-weight:700;line-height:1.05;letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .vgdnum span{margin-left:3px;font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--muted)}
+  .vgdk{margin:9px 0 0;font-size:14px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+  .vgdm{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:15px}
+  .vgdm i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);color:var(--muted)}
+  .vgdm i svg{width:11px;height:11px}
+  .vgdm i.ok{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .vgdmsg{margin:15px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .vgagain{
+    display:flex;align-items:center;justify-content:center;width:100%;height:50px;
+    margin:17px 0 0;border:0;border-radius:999px;cursor:pointer;
+    background:var(--ink);color:var(--bg);font-family:inherit;font-size:14.5px;font-weight:600;letter-spacing:-.01em;
+  }
+  .vgagain:active{opacity:.85}
+  .vgwait{margin:16px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+
+  /* 접어 둔 단어 비교 */
+  .vsmore{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+  .vsmore summary{
+    display:flex;align-items:center;gap:5px;list-style:none;cursor:pointer;
+    font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--muted);
+  }
+  .vsmore summary::-webkit-details-marker{display:none}
+  .vsmore summary svg{width:9px;height:9px;transition:transform .15s ease}
+  .vsmore[open] summary svg{transform:rotate(180deg)}
   .vsbox{margin-top:14px;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:16px 16px 15px}
   .vsin{display:flex;align-items:center;gap:9px}
   .vsin input{
@@ -641,9 +744,9 @@
         <span class="td">한 문장 뽑기</span>
       </button>
       <button class="tile" type="button" data-go="vs">
-        <span class="ti" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 6.1h9.3M9.7 3.9l2.2 2.2-2.2 2.2"/><path d="M13.4 9.9H4.1M6.3 7.7 4.1 9.9l2.2 2.2"/></svg></span>
-        <span class="tl">단어 VS</span>
-        <span class="td">무슨 말을 더 했나</span>
+        <span class="ti" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M1.6 8s2.4-4.1 6.4-4.1S14.4 8 14.4 8s-2.4 4.1-6.4 4.1S1.6 8 1.6 8z"/><circle cx="8" cy="8" r="1.7"/></svg></span>
+        <span class="tl">조회수 VS</span>
+        <span class="td">어느 영상이 더 높을까</span>
       </button>
       <button class="tile" type="button" data-go="top">
         <span class="ti" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3.1 13V8.9M8 13V3.2M12.9 13V6.4"/></svg></span>
@@ -738,29 +841,93 @@
       <p class="pnote">영상 제목이나 시각을 누르면 유튜브에서 그 장면부터 재생돼요.</p>
     </div>
 
-    <!-- ---------- 3. 단어 VS ---------- -->
+    <!-- ---------- 3. 조회수 VS ---------- -->
     <div class="pane" id="pane-vs" hidden>
-      <p class="vlead" id="vsLead">두 단어가 자막에서 몇 번 나왔는지 비교해요.</p>
-      <div class="vsbox">
-        <div class="vsin">
-          <input id="vsA" type="text" value="사랑" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="단어 A">
-          <span class="vsword">VS</span>
-          <input id="vsB" type="text" value="사람" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="단어 B">
-        </div>
-        <div class="vsbar"><i class="a" id="vsBarA" style="width:50%"></i><i class="b" id="vsBarB" style="width:50%"></i></div>
-        <div class="vslabels">
-          <button type="button" id="vsLblA" aria-pressed="false"></button>
-          <button type="button" id="vsLblB" aria-pressed="false"></button>
-        </div>
-        <p class="vsnote" id="vsNote" hidden>이 자막에는 두 단어가 아직 없어요.</p>
-        <div class="vspr" id="vsPr">
-          <button type="button" data-a="사랑" data-b="사람">사랑 vs 사람</button>
-          <button type="button" data-a="면접" data-b="연애">면접 vs 연애</button>
-          <button type="button" data-a="말" data-b="화">말 vs 화</button>
-          <button type="button" data-a="눈치" data-b="표정">눈치 vs 표정</button>
-        </div>
+      <p class="vlead" id="vsLead">조회수가 더 높을 것 같은 영상을 골라 보세요. 고른 뒤에 실제 조회수가 공개돼요.</p>
+      <div class="vghead">
+        <p class="vgprog" id="vsProg" aria-live="polite">1 / 10 세트 · 맞힌 개수 0개</p>
+        <span class="vgmeta" id="vsMeta"></span>
       </div>
-      <p class="pnote">단어를 누르면 그 단어가 나온 대사만 모아 보여 줍니다.</p>
+      <div class="vgtrack" id="vsTrack" aria-hidden="true"></div>
+
+      <div class="vgstage" id="vsStage">
+        <div class="vgpair" id="vsPair">
+          <button class="vgcard" type="button" id="vsCardA" data-side="a" aria-label="왼쪽 영상이 조회수가 더 높다">
+            <span class="vgthumb"><img id="vsThumbA" alt="" decoding="async"></span>
+            <span class="vgbody">
+              <span class="vgtitle" id="vsTitleA"></span>
+              <span class="vgdate" id="vsDateA"></span>
+            </span>
+            <span class="vgreveal" id="vsRevealA" hidden>
+              <span class="vgviews" id="vsViewsA"></span>
+              <span class="vgexact" id="vsExactA"></span>
+              <span class="vgbadge" id="vsBadgeA"></span>
+            </span>
+            <span class="vgmark" id="vsMarkA" aria-hidden="true"></span>
+          </button>
+          <span class="vgvs" aria-hidden="true">VS</span>
+          <button class="vgcard" type="button" id="vsCardB" data-side="b" aria-label="오른쪽 영상이 조회수가 더 높다">
+            <span class="vgthumb"><img id="vsThumbB" alt="" decoding="async"></span>
+            <span class="vgbody">
+              <span class="vgtitle" id="vsTitleB"></span>
+              <span class="vgdate" id="vsDateB"></span>
+            </span>
+            <span class="vgreveal" id="vsRevealB" hidden>
+              <span class="vgviews" id="vsViewsB"></span>
+              <span class="vgexact" id="vsExactB"></span>
+              <span class="vgbadge" id="vsBadgeB"></span>
+            </span>
+            <span class="vgmark" id="vsMarkB" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="vgfeed" id="vsFeed" hidden aria-live="polite">
+          <p class="vgres" id="vsRes"></p>
+          <p class="vgnote2" id="vsSub"></p>
+        </div>
+
+        <button class="vgnext" id="vsNext" type="button" hidden>
+          <span id="vsNextLabel">다음 문제</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.2M8.7 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="vgwait" id="vsWait" hidden>영상 목록을 불러오는 중이에요…</p>
+      </div>
+
+      <div class="vgdone" id="vsDone" hidden>
+        <p class="vgdnum" id="vsDoneNum"></p>
+        <p class="vgdk" id="vsDoneK"></p>
+        <div class="vgdm" id="vsDoneMarks"></div>
+        <p class="vgdmsg" id="vsDoneMsg"></p>
+        <button class="vgagain" id="vsAgain" type="button">다시 도전하기</button>
+      </div>
+
+      <p class="pnote" id="vsFoot">조회수는 2026-12-14 기준, 유튜브에 공개된 값이에요.</p>
+
+      <details class="vsmore" id="vsMore">
+        <summary>직접 두 단어 비교해 보기
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.6 5 6.6l3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="vsbox">
+          <div class="vsin">
+            <input id="vsA" type="text" value="사랑" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="단어 A">
+            <span class="vsword">VS</span>
+            <input id="vsB" type="text" value="사람" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="단어 B">
+          </div>
+          <div class="vsbar"><i class="a" id="vsBarA" style="width:50%"></i><i class="b" id="vsBarB" style="width:50%"></i></div>
+          <div class="vslabels">
+            <button type="button" id="vsLblA" aria-pressed="false"></button>
+            <button type="button" id="vsLblB" aria-pressed="false"></button>
+          </div>
+          <p class="vsnote" id="vsNote" hidden>이 자막에는 두 단어가 아직 없어요.</p>
+          <div class="vspr" id="vsPr">
+            <button type="button" data-a="사랑" data-b="사람">사랑 vs 사람</button>
+            <button type="button" data-a="면접" data-b="연애">면접 vs 연애</button>
+            <button type="button" data-a="말" data-b="화">말 vs 화</button>
+            <button type="button" data-a="눈치" data-b="표정">눈치 vs 표정</button>
+          </div>
+        </div>
+        <p class="pnote">자막 36,695문장에서 두 단어가 나온 횟수를 그대로 세요. 단어를 누르면 그 단어가 나온 대사만 모아 보여 줍니다.</p>
+      </details>
     </div>
 
     <!-- ---------- 4. 말버릇 TOP 5 ---------- -->
@@ -933,7 +1100,7 @@
             VIDS.push({
               i: VIDS.length, ch: c.id,
               id: v.id || "", title: v.title || "", dur: v.dur || 0,
-              date: v.date || "", quotes: v.quotes || 0
+              date: v.date || "", quotes: v.quotes || 0, views: v.views || 0
             });
           });
           var chVids = VIDS.slice(first);
@@ -1042,7 +1209,7 @@
     verify: $("#pane-verify")
   };
   var PANE_TITLE = {
-    list:"대사 검색", random:"랜덤 어록", vs:"단어 VS", top:"말버릇 TOP 5",
+    list:"대사 검색", random:"랜덤 어록", vs:"조회수 VS", top:"말버릇 TOP 5",
     quiz:"대사 퀴즈", card:"어록 카드", videos:"영상별 키워드", verify:"인증 유튜버 · 신청"
   };
   var viewTitle = $("#viewTitle");
@@ -1346,7 +1513,7 @@
       return;
     }
     if (name === "random"){ roll(); }
-    else if (name === "vs"){ updateVs(); }
+    else if (name === "vs"){ openVsGame(); }
     else if (name === "top"){ openTop(); return; }
     else if (name === "quiz"){ newQuiz(); }
     else if (name === "card"){ openCard(null); return; }
@@ -1418,12 +1585,40 @@
   $("#rToCard").addEventListener("click", function(){ openCard(currentRandom); });
 
   /* =========================================================
-     3. 단어 VS
+     3. 조회수 VS — 10세트 맞히기
      ========================================================= */
+  var SVG_OK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6-6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var SVG_NO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 4.6l6.8 6.8M11.4 4.6l-6.8 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var SVG_UP = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M4 6.6V1.6M1.7 3.9 4 1.6l2.3 2.3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var SVG_DN = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M4 1.4v5M1.7 4.1 4 6.4l2.3-2.3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function fmtViews(n){
+    return (n | 0).toLocaleString("en-US");
+  }
+  function shortViews(n){
+    n = n | 0;
+    if (n >= 100000000) return (Math.round(n / 10000000) / 10) + "억회";
+    if (n >= 10000) return Math.round(n / 10000).toLocaleString("en-US") + "만회";
+    return n.toLocaleString("en-US") + "회";
+  }
+  function fmtDate(d){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || ""));
+    if (!m) return d || "";
+    return m[1] + ". " + (+m[2]) + ". " + (+m[3]) + ".";
+  }
+  function thumbUrl(id){
+    return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+  }
+  function viewsRatio(a, b){
+    var hi = Math.max(a.views, b.views), lo = Math.min(a.views, b.views);
+    return lo ? hi / lo : 1;
+  }
+
+  /* --- 접어 둔 단어 비교 --- */
   var vsA = $("#vsA"), vsB = $("#vsB");
   var vsBarA = $("#vsBarA"), vsBarB = $("#vsBarB");
   var vsLblA = $("#vsLblA"), vsLblB = $("#vsLblB");
-  var vsNote = $("#vsNote"), vsLead = $("#vsLead");
+  var vsNote = $("#vsNote");
 
   function countWord(word){
     var lw = (word || "").toLowerCase(), n = 0;
@@ -1464,9 +1659,6 @@
     vsLblA.dataset.w = a;
     vsLblB.dataset.w = b;
     vsNote.hidden = total !== 0;
-    vsLead.textContent = QTS.length
-      ? "자막 " + QTS.length.toLocaleString() + "문장에서 두 단어가 나온 횟수를 비교해요."
-      : "두 단어가 자막에서 몇 번 나왔는지 비교해요.";
   }
 
   vsA.addEventListener("input", updateVs);
@@ -1481,6 +1673,271 @@
     vsB.value = b.dataset.b;
     updateVs();
   });
+
+  /* --- 10세트 게임 --- */
+  var VSG = { sets: [], idx: 0, score: 0, marks: [], answered: false, done: false, streak: 0, last: null };
+  var VS_TOTAL = 10;
+  var vsEl = {
+    prog: $("#vsProg"), meta: $("#vsMeta"), track: $("#vsTrack"),
+    stage: $("#vsStage"), pair: $("#vsPair"),
+    cardA: $("#vsCardA"), cardB: $("#vsCardB"),
+    thumbA: $("#vsThumbA"), thumbB: $("#vsThumbB"),
+    titleA: $("#vsTitleA"), titleB: $("#vsTitleB"),
+    dateA: $("#vsDateA"), dateB: $("#vsDateB"),
+    revealA: $("#vsRevealA"), revealB: $("#vsRevealB"),
+    viewsA: $("#vsViewsA"), viewsB: $("#vsViewsB"),
+    exactA: $("#vsExactA"), exactB: $("#vsExactB"),
+    badgeA: $("#vsBadgeA"), badgeB: $("#vsBadgeB"),
+    markA: $("#vsMarkA"), markB: $("#vsMarkB"),
+    feed: $("#vsFeed"), res: $("#vsRes"), sub: $("#vsSub"),
+    next: $("#vsNext"), nextLabel: $("#vsNextLabel"), wait: $("#vsWait"),
+    done: $("#vsDone"), doneNum: $("#vsDoneNum"), doneK: $("#vsDoneK"),
+    doneMarks: $("#vsDoneMarks"), doneMsg: $("#vsDoneMsg"), again: $("#vsAgain"),
+    foot: $("#vsFoot")
+  };
+
+  function shuffled(list){
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* 영상 2편씩 짝지어 10세트를 만든다. 조회수가 너무 비슷한 짝은 피한다. */
+  function buildSets(){
+    var pool = VIDS.filter(function(v){ return v.id && v.views > 0; });
+    var picked = shuffled(pool).slice(0, Math.min(VS_TOTAL * 2, pool.length));
+    var sets = [];
+    for (var i = 0; i + 1 < picked.length && sets.length < VS_TOTAL; i += 2){
+      var a = picked[i], b = picked[i + 1];
+      if (viewsRatio(a, b) < 1.12){
+        for (var k = i + 2; k < picked.length; k++){
+          if (viewsRatio(a, picked[k]) >= 1.12){
+            var t = picked[i + 1]; picked[i + 1] = picked[k]; picked[k] = t;
+            b = picked[i + 1]; break;
+          }
+        }
+      }
+      if (Math.random() < 0.5){ var s = a; a = b; b = s; }
+      sets.push([a, b]);
+    }
+    return sets;
+  }
+
+  function setCard(side, v){
+    var card = side === "a" ? vsEl.cardA : vsEl.cardB;
+    var img = side === "a" ? vsEl.thumbA : vsEl.thumbB;
+    var title = side === "a" ? vsEl.titleA : vsEl.titleB;
+    var date = side === "a" ? vsEl.dateA : vsEl.dateB;
+    var reveal = side === "a" ? vsEl.revealA : vsEl.revealB;
+    var mark = side === "a" ? vsEl.markA : vsEl.markB;
+
+    card.className = "vgcard";
+    card.disabled = false;
+    card.dataset.pick = "";
+    reveal.hidden = true;
+    mark.innerHTML = "";
+    title.textContent = v.title;
+    date.textContent = fmtDate(v.date) || "업로드일 미상";
+    img.className = "";
+    img.alt = v.title;
+    img.onerror = function(){ img.className = "fail"; };
+    img.src = thumbUrl(v.id);
+  }
+
+  function renderTrack(){
+    vsEl.track.innerHTML = "";
+    var n = VSG.sets.length || VS_TOTAL;
+    for (var i = 0; i < n; i++){
+      var i2 = document.createElement("i");
+      if (VSG.marks[i] === true) i2.className = "on";
+      else if (VSG.marks[i] === false) i2.className = "off";
+      else if (i === VSG.idx && !VSG.done) i2.className = "now";
+      vsEl.track.appendChild(i2);
+    }
+  }
+
+  function renderProgress(){
+    var n = VSG.sets.length || VS_TOTAL;
+    vsEl.prog.textContent = (Math.min(VSG.idx + 1, n)) + " / " + n + " 세트 · 맞힌 개수 " + VSG.score + "개";
+    vsEl.meta.textContent = VSG.streak >= 2 ? VSG.streak + "연속 정답" : "";
+    renderTrack();
+  }
+
+  function newGame(){
+    VSG.sets = buildSets();
+    VSG.idx = 0;
+    VSG.score = 0;
+    VSG.marks = [];
+    VSG.answered = false;
+    VSG.done = false;
+    VSG.streak = 0;
+    vsEl.done.hidden = true;
+    vsEl.stage.hidden = false;
+    vsEl.foot.hidden = false;
+    if (!VSG.sets.length) return showWait("조회수를 붙인 영상이 아직 없어요.");
+    vsEl.wait.hidden = true;
+    vsEl.pair.hidden = false;
+    renderSet();
+  }
+
+  function showWait(msg){
+    vsEl.stage.hidden = false;
+    vsEl.pair.hidden = true;
+    vsEl.feed.hidden = true;
+    vsEl.next.hidden = true;
+    vsEl.wait.hidden = false;
+    vsEl.wait.textContent = msg;
+    vsEl.done.hidden = true;
+  }
+
+  function renderSet(){
+    if (VSG.idx >= VSG.sets.length) return finishGame();
+    var s = VSG.sets[VSG.idx];
+    VSG.answered = false;
+    vsEl.pair.hidden = false;
+    vsEl.wait.hidden = true;
+    vsEl.pair.className = "vgpair";
+    setCard("a", s[0]);
+    setCard("b", s[1]);
+    vsEl.feed.hidden = true;
+    vsEl.next.hidden = true;
+    vsEl.nextLabel.textContent = VSG.idx === VSG.sets.length - 1 ? "결과 보기" : "다음 문제";
+    vsEl.revealA.hidden = true;
+    vsEl.revealB.hidden = true;
+    renderProgress();
+    /* 다음 세트 썸네일을 미리 받아 둔다 */
+    var nx = VSG.sets[VSG.idx + 1];
+    if (nx){ var pre = new Image(); pre.src = thumbUrl(nx[0].id); pre = new Image(); pre.src = thumbUrl(nx[1].id); }
+  }
+
+  function answer(side){
+    if (VSG.answered || VSG.done) return;
+    VSG.answered = true;
+
+    var s = VSG.sets[VSG.idx];
+    var a = s[0], b = s[1];
+    var hiSide = a.views >= b.views ? "a" : "b";
+    var loSide = hiSide === "a" ? "b" : "a";
+    var hiV = hiSide === "a" ? a : b;
+    var ok = side === hiSide;
+
+    if (ok){ VSG.score++; VSG.streak++; } else { VSG.streak = 0; }
+    VSG.marks[VSG.idx] = ok;
+
+    var pickCard = side === "a" ? vsEl.cardA : vsEl.cardB;
+    var hiCard = hiSide === "a" ? vsEl.cardA : vsEl.cardB;
+    var loCard = loSide === "a" ? vsEl.cardA : vsEl.cardB;
+
+    /* 횟수 공개 */
+    vsEl.revealA.hidden = false;
+    vsEl.revealB.hidden = false;
+    vsEl.viewsA.textContent = shortViews(a.views);
+    vsEl.viewsB.textContent = shortViews(b.views);
+    vsEl.exactA.textContent = fmtViews(a.views) + "회";
+    vsEl.exactB.textContent = fmtViews(b.views) + "회";
+
+    vsEl.badgeA.innerHTML = (hiSide === "a" ? SVG_UP : SVG_DN) + "<span>" + (hiSide === "a" ? "더 높음" : "더 낮음") + "</span>";
+    vsEl.badgeB.innerHTML = (hiSide === "b" ? SVG_UP : SVG_DN) + "<span>" + (hiSide === "b" ? "더 높음" : "더 낮음") + "</span>";
+    vsEl.badgeA.className = "vgbadge" + (hiSide === "a" ? " hi" : "");
+    vsEl.badgeB.className = "vgbadge" + (hiSide === "b" ? " hi" : "");
+
+    hiCard.classList.add("hi");
+    loCard.classList.add("lo");
+    vsEl.pair.classList.add("done");
+    vsEl.cardA.disabled = true;
+    vsEl.cardB.disabled = true;
+
+    pickCard.classList.add(ok ? "ok" : "no");
+    (side === "a" ? vsEl.markA : vsEl.markB).innerHTML = ok ? SVG_OK : SVG_NO;
+    if (!ok){
+      /* 틀렸을 때는 정답 카드에도 체크를 붙인다 */
+      (hiSide === "a" ? vsEl.markA : vsEl.markB).innerHTML = SVG_OK;
+      hiCard.classList.add("ok");
+      pickCard.classList.remove("ok");
+    }
+
+    var r = viewsRatio(a, b);
+    var diff = r >= 1.05 ? " · " + (Math.round(r * 10) / 10) + "배 차이" : " · 거의 같아요";
+    if (ok){
+      vsEl.res.innerHTML = "<b>정답</b> — " + shortViews(hiV.views) + "로 더 많았어요" + diff;
+      vsEl.sub.textContent = "‘" + hiV.title + "’ · " + fmtDate(hiV.date);
+    } else {
+      vsEl.res.innerHTML = "<b>오답</b> — ‘" + hiV.title + "’이 " + shortViews(hiV.views) + "로 더 많았어요" + diff;
+      vsEl.sub.textContent = "고른 영상은 " + shortViews((side === "a" ? a : b).views) + "였어요.";
+    }
+    vsEl.feed.hidden = false;
+    vsEl.next.hidden = false;
+    renderProgress();
+  }
+
+  function nextSet(){
+    if (!VSG.answered) return;
+    if (VSG.idx + 1 >= VSG.sets.length) return finishGame();
+    VSG.idx++;
+    renderSet();
+    var top = $("#pane-vs").getBoundingClientRect().top + window.pageYOffset - 8;
+    if (window.pageYOffset > top) window.scrollTo(0, top);
+  }
+
+  function scoreMessage(n, total){
+    if (n === total) return "10세트 전부 맞혔어요. 침착맨 조회수를 다 외우고 있네요!";
+    if (n >= total - 2) return "거의 다 맞혔어요. 이 정도면 진짜 팬이에요.";
+    if (n > total / 2) return "절반은 넘겼어요. 감이 좋아요.";
+    if (n === Math.ceil(total / 2)) return "딱 반타작이에요. 한 판 더 하면 올라갈 거예요.";
+    if (n > 0) return "조회수는 원래 맞히기 어려워요. 한 번 더 해 보세요.";
+    return "아쉬워요. 다음 판엔 감을 잡을 거예요.";
+  }
+
+  function finishGame(){
+    VSG.done = true;
+    VSG.answered = false;
+    var total = VSG.sets.length;
+    vsEl.stage.hidden = true;
+    vsEl.done.hidden = false;
+    vsEl.doneNum.innerHTML = VSG.score + "<span>/ " + total + "</span>";
+    vsEl.doneK.textContent = total + "문제 중 " + VSG.score + "문제 정답!";
+    vsEl.doneMsg.textContent = scoreMessage(VSG.score, total);
+    vsEl.doneMarks.innerHTML = "";
+    for (var i = 0; i < total; i++){
+      var d = document.createElement("i");
+      var ok = VSG.marks[i] === true;
+      d.className = ok ? "ok" : "";
+      d.innerHTML = ok ? SVG_OK : SVG_NO;
+      vsEl.doneMarks.appendChild(d);
+    }
+    vsEl.prog.textContent = total + " / " + total + " 세트 · 맞힌 개수 " + VSG.score + "개";
+    vsEl.meta.textContent = "";
+    renderTrack();
+    var top = $("#pane-vs").getBoundingClientRect().top + window.pageYOffset - 8;
+    if (window.pageYOffset > top) window.scrollTo(0, top);
+  }
+
+  function openVsGame(){
+    if (!VIDS.length){
+      showWait(DB.error ? "영상 목록을 불러오지 못했어요." : "영상 목록을 불러오는 중이에요…");
+      vsEl.prog.textContent = "0 / " + VS_TOTAL + " 세트 · 맞힌 개수 0개";
+      vsEl.foot.hidden = true;
+      return;
+    }
+    var withViews = VIDS.filter(function(v){ return v.id && v.views > 0; });
+    if (!withViews.length){
+      showWait("조회수를 붙인 영상이 아직 없어요.");
+      return;
+    }
+    var asOf = "2026-12-14";
+    vsEl.foot.textContent = "조회수는 " + fmtDate(asOf) + " 기준, 유튜브에 공개된 값이에요.";
+    vsEl.foot.hidden = false;
+    if (VSG.done || !VSG.sets.length) newGame();
+    else renderProgress();
+  }
+
+  vsEl.cardA.addEventListener("click", function(){ answer("a"); });
+  vsEl.cardB.addEventListener("click", function(){ answer("b"); });
+  vsEl.next.addEventListener("click", nextSet);
+  vsEl.again.addEventListener("click", function(){ newGame(); });
 
   /* =========================================================
      자막 분석 — 단어 세기 (말버릇 / 영상별 키워드)
