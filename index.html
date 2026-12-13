@@ -608,7 +608,7 @@
 
     <!-- 8다리 : 8개 이용 항목 -->
     <div class="grid8" id="grid8">
-      <button class="tile pri" type="button" data-go="search">
+      <button class="tile pri" type="button" data-go="list">
         <span class="ti" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6L14 14"/></svg></span>
         <span class="tl">대사 검색</span>
         <span class="td">말한 문장·시각까지</span>
@@ -1310,6 +1310,8 @@
   });
 
   function openPane(name){
+    if (name === "search") name = "list";
+    if (!panes[name]) return;
     viewTitle.textContent = PANE_TITLE[name] || "";
     if (name === "list"){
       openList("all", "");
