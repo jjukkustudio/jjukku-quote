@@ -92,6 +92,8 @@ python3 scripts/index_channel.py --from-raw data/raw
 
 # 4) 영상별 실제 조회수 모으기 (조회수 VS 게임용, 이미 모은 편은 건너뜀)
 python3 scripts/fetch_views.py --sleep 0.8
+#    모은 값을 채널 JSON·meta.json 에 반영 (--apply 만 주면 반영만 다시 함)
+python3 scripts/fetch_views.py --apply
 ```
 
 스크립트는 자막을 두 경로로 받습니다.

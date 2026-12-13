@@ -40,6 +40,32 @@ def grab(vid):
     return {"views": views, "published": pub}
 
 
+def apply_views(vids, store, patch):
+    """모은 조회수를 meta.json·channels/chimchakman.json에 넣는다."""
+    meta_path = os.path.join(ROOT, "data", "raw", "meta.json")
+    if os.path.exists(meta_path):
+        meta = json.load(open(meta_path, encoding="utf-8"))
+        for v in meta.get("videos", []):
+            e = store.get(v.get("id"))
+            if e:
+                v["views"] = e["views"]
+        meta["viewsAsOf"] = patch
+        json.dump(meta, open(meta_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    ch = json.load(open(CH, encoding="utf-8"))
+    n = 0
+    for v in ch.get("videos", []):
+        e = store.get(v.get("id"))
+        if e:
+            v["views"] = e["views"]
+            if e.get("published"):
+                v["date"] = e["published"]
+            n += 1
+    ch["viewsAsOf"] = patch
+    ch.setdefault("stats", {})["viewsAsOf"] = patch
+    json.dump(ch, open(CH, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("반영: %s · %d편 · 기준일 %s" % (os.path.relpath(CH, ROOT), n, patch))
+
+
 def main():
     sleep = 0.8
     if "--sleep" in sys.argv:
@@ -51,6 +77,9 @@ def main():
     if os.path.exists(OUT):
         data = json.load(open(OUT, encoding="utf-8"))
     store = data.get("videos") or {}
+    if "--apply" in sys.argv and len(sys.argv) <= 2:
+        apply_views(vids, store, data.get("patch") or time.strftime("%Y-%m-%d"))
+        sys.exit(0)
 
     for i, v in enumerate(vids, 1):
         vid = v["id"]
@@ -74,8 +103,11 @@ def main():
         time.sleep(sleep)
 
     data["videos"] = store
+    data["patch"] = data.get("patch") or time.strftime("%Y-%m-%d")
     json.dump(data, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("저장: %s (%d편)" % (OUT, len(store)))
+    if "--apply" in sys.argv:
+        apply_views(vids, store, data["patch"])
 
 
 if __name__ == "__main__":
