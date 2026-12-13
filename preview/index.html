@@ -873,14 +873,21 @@
   var QTS = [];         /* 대사 전체 */
   var QBYVID = [];      /* 영상별 대사 배열 */
   var DB = { loading:true, error:"" };
+  var DATA_ROOT = "../data/";   /* index.json 이 있는 폴더 기준 */
+
+  function channelFile(file){
+    var f = String(file || "");
+    if (f.indexOf(DATA_ROOT) === 0) return f;
+    return DATA_ROOT + f.replace(/^(\.\/)?(data\/)?/, "");
+  }
 
   function loadData(){
-    return fetch("../data/index.json", { cache:"no-store" })
+    return fetch(DATA_ROOT + "index.json", { cache:"no-store" })
       .then(function(r){ if (!r.ok) throw new Error("index.json HTTP " + r.status); return r.json(); })
       .then(function(idx){
         var list = (idx && idx.channels) || [];
         return Promise.all(list.map(function(c){
-          return fetch(c.file, { cache:"no-store" })
+          return fetch(channelFile(c.file), { cache:"no-store" })
             .then(function(r){ if (!r.ok) throw new Error(c.file + " HTTP " + r.status); return r.json(); })
             .then(function(d){ return { meta:c, data:d }; });
         }));
@@ -2449,7 +2456,6 @@
   loadData().then(function(){
     buildCards();
     boot();
-    if (QTS.length && !QTS.length) return;
     /* 첫 화면을 먼저 보여 주고, 자막 분석은 잠시 뒤에 조용히 시작한다 */
     setTimeout(function(){ needAnalysis(function(){}); }, 1200);
     if (window.matchMedia("(min-width: 760px) and (hover:hover)").matches){
