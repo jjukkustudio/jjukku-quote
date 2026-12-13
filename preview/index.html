@@ -119,11 +119,11 @@
     .tile:hover{border-color:color-mix(in srgb,var(--ink) 22%,var(--line));background:color-mix(in srgb,var(--ink) 2%,var(--card))}
   }
   .tile .ti{
-    width:30px;height:30px;border-radius:10px;margin-bottom:9px;
+    width:32px;height:32px;border-radius:11px;margin-bottom:9px;
     display:grid;place-items:center;
     background:var(--fill);color:var(--ink);
   }
-  .tile .ti svg{width:16px;height:16px}
+  .tile .ti svg{width:17px;height:17px}
   .tile.pri .ti{background:var(--ink);color:var(--bg)}
   .tile .tl{font-size:13.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.35}
   .tile .td{margin-top:2px;font-size:11px;line-height:1.4;color:var(--muted);letter-spacing:-.01em}
@@ -2314,6 +2314,7 @@
       un.addEventListener("click", function(){
         try { localStorage.removeItem(KEY + s.handle); } catch(e){}
         if (appState.ch === "u:" + s.handle) appState.ch = "all";
+        if (sendDone) sendDone.hidden = true;
         renderScopes();
         renderHomeChans();
         renderMyApps();
@@ -2400,6 +2401,7 @@
     viewTitle.textContent = PANE_TITLE.verify;
     renderOfficial();
     renderMyApps();
+    if (sendDone) sendDone.hidden = true;
     setScreen("view", "verify");
   }
 
