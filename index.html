@@ -1395,7 +1395,6 @@
       rTime.textContent = "";
       rTimeWrap.hidden = true;
       rCard.removeAttribute("href");
-      rCard.removeAttribute("title");
       return;
     }
     rQuote.textContent = pick.q;
@@ -1405,7 +1404,6 @@
     rTimeWrap.hidden = false;
     rSrc.hidden = false;
     rCard.href = ytUrl(pick);
-    rCard.title = "유튜브에서 " + fmtTime(pick.t) + "부터 재생";
     randomLead.textContent = "등록된 대사 " + QTS.length.toLocaleString() + "문장 중 한 문장을 뽑았어요.";
   }
 
