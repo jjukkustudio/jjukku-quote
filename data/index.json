@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T15:38:41Z",
+ "updated": "2026-12-13T14:42:10Z",
  "channels": [
   {
    "id": "chimchakman",
@@ -7,8 +7,8 @@
    "handle": "ChimChakMan_Official",
    "url": "https://www.youtube.com/@ChimChakMan_Official",
    "file": "data/channels/chimchakman.json",
-   "videos": 10,
-   "quotes": 2932
+   "videos": 75,
+   "quotes": 36695
   }
  ]
 }

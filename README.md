@@ -3,7 +3,7 @@
 > 공식 인증 유튜버 대사 아카이브 · by Jjukku Studio
 
 유튜브에서 실제로 들은 대사를 **초 단위 타임스탬프**와 함께 찾아 주는 사이트입니다.
-지금은 침착맨 채널의 공개 영상 **10편 / 실제 자막 2,932문장**이 들어 있고,
+지금은 침착맨 채널의 공개 영상 **75편 / 실제 자막 36,695문장**이 들어 있고,
 `data/` 의 JSON만 바꾸면 채널을 얼마든지 늘릴 수 있습니다.
 
 - 사이트: https://jjukkustudio.github.io/jjukku-quote/
@@ -32,7 +32,9 @@ data/index.json            채널 목록 (이름·핸들·영상 수·문장 수
 data/channels/*.json       채널별 색인 (영상 목록 + 대사 + 타임스탬프)
 data/raw/meta.json         채널/영상 메타데이터 (채널명, 영상 제목·길이·공개일)
 data/raw/<영상ID>.txt      원본 자막 텍스트 (초<TAB>문장)
-scripts/index_channel.py   자막 → JSON 색인 스크립트
+scripts/index_channel.py   자막 텍스트 → JSON 색인 스크립트
+scripts/fetch_transcripts.py  호스팅 자막 API로 data/raw/*.txt 대량 수집 + 문장 합치기
+scripts/list_channel.py    채널 영상 목록(길이·공개일·조회수) 수집
 scripts/import_transcript_pdf.py  브라우저에서 저장한 스크립트 PDF → 자막 텍스트
 ```
 
@@ -41,16 +43,27 @@ scripts/import_transcript_pdf.py  브라우저에서 저장한 스크립트 PDF 
 ```json
 {
   "channel": { "id": "chimchakman", "name": "침착맨", "handle": "ChimChakMan_Official" },
+  "format": 2,
   "videos": [{ "id": "NdwVhAfvXMc", "title": "각 시대를 빛낸 최고의 역주행곡은 무엇일까?",
                "dur": 3293, "date": "2026-12-10", "quotes": 530 }],
-  "quotes": [{ "v": "NdwVhAfvXMc", "t": 1281, "q": "실제 자막 한 문장" }]
+  "quotes": [[0, 1281, "실제 자막 한 문장"]]
 }
 ```
+
+`quotes` 의 각 항목은 `[영상 인덱스, 시작 초, 대사]` 다. 3만 문장 규모에서
+`{"v": "...", "t": ..., "q": "..."}` 로 쓰면 파일이 1MB 이상 커지고 파싱도 느려져서
+배열로 줄였다(사이트는 `format: 2` 를 읽어 예전 형식으로 풀어 쓴다).
 
 ## 색인하기
 
 ```bash
-# 1) 채널 최근 영상 10편
+# 0) 채널 영상 목록 받기 (최근순·인기순, 최대 150편)
+python3 scripts/list_channel.py @ChimChakMan_Official latest 150 videos.tsv
+
+# 0-1) 목록에 있는 영상 자막을 대량으로 받기 (이미 받은 건 건너뜀)
+python3 scripts/fetch_transcripts.py --list videos.tsv --grind 240
+
+# 1) 채널 최근 영상 10편 (플레이어가 열리는 네트워크에서)
 python3 scripts/index_channel.py --handle @ChimChakMan_Official --limit 10
 
 # 2) 영상 ID 직접 지정
@@ -67,6 +80,8 @@ python3 scripts/index_channel.py --from-raw data/raw
 3. 프록시가 필요하면 `--proxy http://host:port`
 
 > **YouTube가 클라우드/데이터센터 IP를 막는 경우**
+> `scripts/fetch_transcripts.py` 는 키 없이 열려 있는 호스팅 자막 API 세 곳을 돌아가며 씁니다.
+> 무료라 429/502가 잦아서 `--grind <초>` 로 재시도 루프를 돌리면 이어서 받아집니다.
 > 플레이어가 `로그인하여 봇이 아님을 확인하세요`(LOGIN_REQUIRED)로 막히면
 > 2번 경로가 빈 응답을 돌려줍니다. 이때는 브라우저에서 직접 받습니다.
 >

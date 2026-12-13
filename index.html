@@ -622,11 +622,21 @@
           var c = it.meta, d = it.data || {};
           BASE.push({ ch: c.id, name: c.name, handle: c.handle || "", url: c.url || "", sample: false, quotes: c.quotes || 0 });
           DB.stats[c.id] = { videos: c.videos || 0, quotes: c.quotes || 0 };
-          (d.videos || []).forEach(function(v){ DB.videos[v.id] = v; });
-          (d.quotes || []).forEach(function(q){
-            var v = DB.videos[q.v] || {};
-            QUOTES.push({ ch: c.id, v: q.v, title: v.title || "", t: q.t, q: q.q, tags: "" });
-          });
+          var vids = (d.videos || []);
+          vids.forEach(function(v){ DB.videos[v.id] = v; });
+          if (d.format === 2){
+            /* [영상 인덱스, 초, 대사] 압축 형식 */
+            var qs = d.quotes || [];
+            for (var i = 0; i < qs.length; i++){
+              var row = qs[i], v = vids[row[0]] || {};
+              QUOTES.push({ ch: c.id, v: v.id || "", title: v.title || "", t: row[1], q: row[2], tags: "" });
+            }
+          } else {
+            (d.quotes || []).forEach(function(q){
+              var v = DB.videos[q.v] || {};
+              QUOTES.push({ ch: c.id, v: q.v, title: v.title || "", t: q.t, q: q.q, tags: "" });
+            });
+          }
         });
         DB.loading = false;
       })
@@ -739,6 +749,17 @@
     return out + esc(text.slice(last));
   }
   /* 자막 안에서 단어가 나온 횟수 (겹치지 않게) */
+  function occLower(lowerText, lowerWord){
+    if (!lowerWord) return 0;
+    var n = 0, i = 0;
+    for (;;){
+      var p = lowerText.indexOf(lowerWord, i);
+      if (p === -1) break;
+      n++; i = p + lowerWord.length;
+    }
+    return n;
+  }
+
   function occurrences(text, word){
     if (!word) return 0;
     var t = text.toLowerCase(), w = word.toLowerCase(), n = 0, i = 0, p;
@@ -761,12 +782,15 @@
   function buildCards(){
     listEl.innerHTML = "";
     listLimit = LIST_CHUNK;
+    /* 36k문장 규모에서도 키 입력마다 toLowerCase를 다시 하지 않도록 미리 소문자로 캐시한다 */
     cards = QUOTES.map(function(o){
+      var lq = o.q.toLowerCase();
       return {
         o: o,
         el: null,
         qEl: null,
-        hay: (o.q + " " + o.title + " " + o.tags + " " + channelName(o.ch) + " " + fmtTime(o.t)).toLowerCase()
+        lq: lq,
+        hay: lq + " " + (o.title + " " + o.tags + " " + channelName(o.ch) + " " + fmtTime(o.t)).toLowerCase()
       };
     });
   }
@@ -980,7 +1004,15 @@
     setScreen("view", "list");
   }
 
-  qInput.addEventListener("input", function(){ appState.q = qInput.value; renderList(); });
+  var listRAF = 0;
+  function scheduleListRender(){
+    if (listRAF) return;
+    listRAF = (window.requestAnimationFrame || function(f){ return setTimeout(f, 16); })(function(){
+      listRAF = 0;
+      renderList();
+    });
+  }
+  qInput.addEventListener("input", function(){ appState.q = qInput.value; scheduleListRender(); });
   qInput.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); qInput.blur(); } });
   $("#listForm").addEventListener("submit", function(e){ e.preventDefault(); });
   clr.addEventListener("click", function(){ qInput.value = ""; appState.q = ""; renderList(); qInput.focus(); });
@@ -1057,8 +1089,8 @@
   function topWords(n){
     var pool = scopedCards();
     return KEYWORDS.map(function(w){
-      var cnt = 0;
-      pool.forEach(function(c){ cnt += occurrences(c.o.q, w); });
+      var lw = w.toLowerCase(), cnt = 0;
+      pool.forEach(function(c){ cnt += occLower(c.lq, lw); });
       return { w:w, n:cnt };
     }).filter(function(x){ return x.n > 0; })
       .sort(function(a, b){ return b.n - a.n || a.w.length - b.w.length || a.w.localeCompare(b.w); })
@@ -1131,8 +1163,9 @@
   var vsNote = $("#vsNote");
 
   function countWord(word){
-    var n = 0;
-    cards.forEach(function(c){ n += occurrences(c.o.q, word); });
+    var lw = (word || "").toLowerCase(), n = 0;
+    if (!lw) return 0;
+    cards.forEach(function(c){ n += occLower(c.lq, lw); });
     return n;
   }
 
@@ -1366,9 +1399,9 @@
   }
 
   function boot(){
+    /* 첫 화면에서는 목록 카드를 만들지 않는다 — 검색 화면을 열 때 renderList가 만든다 */
     renderCreators();
     renderScopes();
-    renderList();
     updateVs();
     updateFoot();
     setScreen("home", null);

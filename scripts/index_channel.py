@@ -222,7 +222,7 @@ def read_raw(raw_dir, vid):
 
 def build_channel(channel, videos, quotes_by_video):
     videos_out = []
-    quotes_out = []
+    kept = []
     for meta in videos:
         vid = meta["id"]
         rows = quotes_by_video.get(vid) or []
@@ -235,12 +235,20 @@ def build_channel(channel, videos, quotes_by_video):
             "date": meta.get("date", ""),
             "quotes": len(rows),
         })
-        for sec, text in rows:
-            quotes_out.append({"v": vid, "t": sec, "q": text})
+        kept.append((vid, rows))
     videos_out.sort(key=lambda v: v.get("date") or "", reverse=True)
-    quotes_out.sort(key=lambda q: (q["v"], q["t"]))
+    order = [v["id"] for v in videos_out]
+    idx = {vid: i for i, vid in enumerate(order)}
+    quotes_out = []
+    for vid, rows in kept:
+        i = idx[vid]
+        for sec, text in rows:
+            # [영상 인덱스, 초, 대사] — 36k문장 규모에서 파일·파싱 비용을 줄이는 압축 형식
+            quotes_out.append([i, sec, text])
+    quotes_out.sort(key=lambda q: (q[0], q[1]))
     return {
         "channel": channel,
+        "format": 2,
         "videos": videos_out,
         "quotes": quotes_out,
         "stats": {
