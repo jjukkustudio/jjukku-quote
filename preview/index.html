@@ -476,6 +476,7 @@
   }
   .kw:active{background:var(--fill)}
   .kw i{font-style:normal;font-size:11px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+  .kwnote{margin:9px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted)}
   .toc{margin-top:6px}
   .tocrow{
     display:flex;align-items:baseline;gap:11px;
@@ -805,6 +806,7 @@
         </a>
         <h3 class="vsec">핵심 키워드 TOP 5</h3>
         <div class="kwchips" id="vdKws"></div>
+        <p class="kwnote">이 영상에서 유난히 많이 나온 말부터예요. 눌러서 그 말이 나온 대사를 모아 볼 수 있어요.</p>
         <h3 class="vsec">주요 타임스탬프</h3>
         <div class="toc" id="vdToc"></div>
       </div>
@@ -1676,16 +1678,27 @@
     return a;
   }
 
+  function usableQuizQuote(o, minLen, maxLen){
+    var q = (o.q || "").trim();
+    if (q.length < minLen || q.length > maxLen) return false;
+    if (q.charAt(0) === "[" || q.indexOf("[웃음]") !== -1 || q.indexOf("[음악]") !== -1) return false;
+    if (!o.title || o.title.length < 4) return false;
+    if (!VBYCH[o.ch] || VBYCH[o.ch].length < 4) return false;
+    return true;
+  }
+
   function pickQuizQuote(){
     if (!QTS.length) return null;
-    for (var k = 0; k < 80; k++){
-      var o = QTS[Math.floor(Math.random() * QTS.length)];
-      var q = (o.q || "").trim();
-      if (q.length < 12 || q.length > 90) continue;
-      if (q.charAt(0) === "[" || q.indexOf("[웃음]") !== -1 || q.indexOf("[음악]") !== -1) continue;
-      if (!o.title || o.title.length < 4) continue;
-      if (!VBYCH[o.ch] || VBYCH[o.ch].length < 4) continue;
-      return o;
+    var tries = 0, o;
+    /* 짧은 대사 → 긴 대사 순으로 조건을 풀어 가며 고른다 */
+    var rounds = [ [16, 62], [16, 78], [12, 95] ];
+    for (var r = 0; r < rounds.length; r++){
+      for (tries = 0; tries < 120; tries++){
+        o = QTS[Math.floor(Math.random() * QTS.length)];
+        if (!usableQuizQuote(o, rounds[r][0], rounds[r][1])) continue;
+        if (r > 0) return o;
+        if (/[?!]$/.test((o.q || "").trim())) return o;
+      }
     }
     return null;
   }
