@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
-<title>쭈꾸위키 · 공식 인증 유튜버 대사 아카이브</title>
+<title>mallog — 공식 인증 유튜버 대사 아카이브</title>
 <meta name="description" content="유튜버가 실제로 한 말을 초 단위 타임스탬프와 함께 찾아 주는 대사 검색 사이트. 랜덤 어록·단어 VS·말버릇 순위·대사 퀴즈·어록 카드·영상별 키워드까지.">
 <link rel="icon" type="image/png" href="assets/jjukku-favicon.png">
 <link rel="apple-touch-icon" href="assets/jjukku-favicon.png">
@@ -71,9 +71,9 @@
   .mascot{display:block;width:auto;height:46px;max-width:100%;margin:0 auto;object-fit:contain}
   @media (prefers-color-scheme: dark){ .mascot{filter:invert(1)} }
   .wordmark{
-    margin:10px 0 0;
-    font-family:var(--disp);font-size:30px;font-weight:400;line-height:1.2;
-    letter-spacing:-.005em;color:var(--ink);
+    margin:9px 0 0;
+    font-family:var(--sans);font-size:33px;font-weight:600;line-height:1.15;
+    letter-spacing:-.045em;text-transform:lowercase;color:var(--ink);
   }
   .tag{margin:5px 0 0;font-size:12px;color:var(--muted);letter-spacing:-.01em}
   .hsearch{
@@ -594,13 +594,13 @@
   <section id="screen-home">
 
     <div class="hero">
-      <img class="mascot" src="assets/jjukku-mascot-sm.png" width="136" height="52" alt="쭈꾸위키 로고" decoding="async">
-      <h1 class="wordmark">쭈꾸위키</h1>
-      <p class="tag">공식 인증 유튜버 대사 아카이브</p>
+      <img class="mascot" src="assets/jjukku-mascot-sm.png" width="136" height="52" alt="mallog 로고" decoding="async">
+      <h1 class="wordmark">mallog</h1>
+      <p class="tag">말록 · 공식 인증 유튜버 대사 아카이브</p>
 
       <form class="hsearch" id="homeForm" role="search">
         <svg class="sic" width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <input id="homeQ" type="text" placeholder="쭈꾸미한테 대사 물어보기…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="대사 검색">
+        <input id="homeQ" type="text" placeholder="말록에서 대사 찾기…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="대사 검색">
         <button class="hgo" type="submit" aria-label="검색">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.2M8.7 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -658,8 +658,8 @@
     </section>
 
     <p class="foot">
-      쭈꾸위키 · 공식 인증 유튜버 대사 아카이브 · by Jjukku Studio<br>
-      <span id="footMeta">쭈꾸미가 대사 색인을 불러오는 중…</span>
+      mallog · 공식 인증 유튜버 대사 아카이브 · by Jjukku Studio<br>
+      <span id="footMeta">말록이 대사 색인을 불러오는 중…</span>
     </p>
   </section>
 
@@ -678,7 +678,7 @@
     <div class="pane" id="pane-list" hidden>
       <form class="search" id="listForm" role="search">
         <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <input id="q" type="text" placeholder="쭈꾸미한테 대사 물어보기…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="대사 검색">
+        <input id="q" type="text" placeholder="말록에서 대사 찾기…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="대사 검색">
         <button class="clr" id="clr" type="button" aria-label="검색어 지우기" hidden>✕</button>
       </form>
 
@@ -695,7 +695,7 @@
 
     <!-- ---------- 2. 랜덤 어록 ---------- -->
     <div class="pane" id="pane-random" hidden>
-      <p class="plead" id="randomLead">쭈꾸미가 자막에서 한 문장을 뽑았어요.</p>
+      <p class="plead" id="randomLead">말록이 자막에서 한 문장을 뽑았어요.</p>
       <a class="rcard" id="rCard" href="#" rel="noopener">
         <div class="rtop">
           <span class="rlbl">랜덤 어록</span>
@@ -845,7 +845,7 @@
       <div class="step wait" id="step3">
         <h3><span class="no">3</span>신청 메일 보내기</h3>
         <a class="btn disabled" id="btnSend" href="#" aria-disabled="true">신청 메일 보내기</a>
-        <p class="hint" id="sendHint">코드를 넣은 뒤 신청 메일을 보내면, 쭈꾸위키가 확인하고 채널 자막 색인을 시작해요.</p>
+        <p class="hint" id="sendHint">코드를 넣은 뒤 신청 메일을 보내면, 말록이 확인하고 채널 자막 색인을 시작해요.</p>
         <p class="msg ok" id="sendDone" hidden></p>
       </div>
       <p class="hint">받는 곳 jjukkustudio@gmail.com · 베타 기간이라 확인까지 1~2일 걸릴 수 있어요.</p>
@@ -940,7 +940,7 @@
       .catch(function(err){
         DB.loading = false;
         DB.error = String((err && err.message) || err);
-        if (window.console) console.error("[쭈꾸위키] 데이터 로드 실패", err);
+        if (window.console) console.error("[mallog] 데이터 로드 실패", err);
       });
   }
 
@@ -1247,12 +1247,12 @@
     renderMore(shown);
 
     clr.hidden = appState.q.length === 0;
-    qInput.placeholder = appState.ch === "all" ? "쭈꾸미한테 대사 물어보기…" : channelName(appState.ch) + " 대사 물어보기…";
+    qInput.placeholder = appState.ch === "all" ? "말록에서 대사 찾기…" : channelName(appState.ch) + " 대사 찾기…";
 
     emptyEl.hidden = shown !== 0;
     if (shown === 0){
       if (!QTS.length && !DB.error){
-        emptyBig.textContent = "쭈꾸미가 자막을 불러오는 중이에요";
+        emptyBig.textContent = "말록이 자막을 불러오는 중이에요";
       } else if (appState.q.trim()){
         emptyBig.textContent = "‘" + appState.q.trim() + "’에 맞는 대사가 없어요";
       } else {
@@ -1896,14 +1896,14 @@
       ctx.textAlign = "left";
       ctx.fillStyle = "rgba(255,255,255,.72)";
       ctx.font = "600 30px " + CARD_FONT;
-      ctx.fillText("쭈꾸위키", PAD + iw + 24, PAD + 50);
+      ctx.fillText("mallog", PAD + iw + 24, PAD + 50);
     }
 
     ctx.textAlign = "right";
     ctx.textBaseline = "alphabetic";
     ctx.fillStyle = "rgba(255,255,255,.42)";
     ctx.font = "600 24px " + CARD_FONT;
-    ctx.fillText("JJUKKU QUOTE", W - PAD, PAD + 46);
+    ctx.fillText("말록", W - PAD, PAD + 46);
 
     var text = String(CARD.o.q || "").replace(/\s+/g, " ").trim();
     if (text.length > 150) text = text.slice(0, 148) + "…";
@@ -1956,8 +1956,8 @@
   }
 
   function cardFileName(){
-    if (!CARD.o) return "jjukku-quote.png";
-    return "jjukku-quote-" + CARD.o.v + "-" + CARD.o.t + ".png";
+    if (!CARD.o) return "mallog-quote.png";
+    return "mallog-quote-" + CARD.o.v + "-" + CARD.o.t + ".png";
   }
 
   $("#cardSave").addEventListener("click", function(){
@@ -2326,7 +2326,7 @@
   }
 
   function sendHref(handle, code){
-    var subj = "[쭈꾸위키] 채널 인증 신청 @" + handle;
+    var subj = "[말록] 채널 인증 신청 @" + handle;
     var body = "채널: https://www.youtube.com/@" + handle + "\n" +
                "인증코드: " + code + "\n\n" +
                "채널 정보란에 인증코드를 넣어 두었습니다. 확인 부탁드립니다.";
@@ -2348,7 +2348,7 @@
     btnSend.setAttribute("aria-disabled", "false");
     btnSend.href = sendHref(h, pending.code);
     sendDone.hidden = true;
-    sendHint.textContent = "코드를 넣은 뒤 신청 메일을 보내면, 쭈꾸위키가 확인하고 채널 자막 색인을 시작해요.";
+    sendHint.textContent = "코드를 넣은 뒤 신청 메일을 보내면, 말록이 확인하고 채널 자막 색인을 시작해요.";
     copyHint.textContent = "YouTube 스튜디오 → 채널 정보 → 설명란에 붙여넣고 저장하세요.";
     $("#step2").classList.remove("wait");
     $("#step3").classList.remove("wait");
@@ -2413,7 +2413,7 @@
   function renderHomeChans(){
     homeChans.innerHTML = "";
     if (DB.loading){
-      homeChans.innerHTML = '<p class="dlstate">쭈꾸미가 대사 색인을 불러오는 중…</p>';
+      homeChans.innerHTML = '<p class="dlstate">말록이 대사 색인을 불러오는 중…</p>';
       return;
     }
     if (DB.error){
@@ -2451,7 +2451,7 @@
     var hs = $("#homeStat");
     if (DB.loading){
       if (hs) hs.textContent = "대사 색인을 불러오는 중…";
-      if (f) f.textContent = "쭈꾸미가 대사 색인을 불러오는 중…";
+      if (f) f.textContent = "말록이 대사 색인을 불러오는 중…";
       return;
     }
     if (DB.error){
@@ -2463,7 +2463,7 @@
     CH.forEach(function(c){ nv += (c.videos || 0); });
     var names = CH.map(function(c){ return c.name; }).join(", ");
     if (hs) hs.textContent = names + " " + nv + "편 · " + QTS.length.toLocaleString() + "문장 색인 완료";
-    if (f) f.textContent = "쭈꾸미가 " + names + " 공개 영상 " + nv + "편에서 모은 대사 " + QTS.length.toLocaleString() + "문장";
+    if (f) f.textContent = "말록이 " + names + " 공개 영상 " + nv + "편에서 모은 대사 " + QTS.length.toLocaleString() + "문장";
   }
 
   /* =========================================================

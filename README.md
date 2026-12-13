@@ -1,6 +1,6 @@
-# 쭈꾸위키
+# mallog (말록)
 
-> 공식 인증 유튜버 대사 아카이브 · by Jjukku Studio
+> 말록 · 공식 인증 유튜버 대사 아카이브 · by Jjukku Studio
 
 유튜브에서 실제로 들은 대사를 **초 단위 타임스탬프**와 함께 찾아 주는 사이트입니다.
 지금은 침착맨 채널의 공개 영상 **75편 / 실제 자막 36,695문장**이 들어 있고,
@@ -8,11 +8,11 @@
 
 - 사이트: https://jjukkustudio.github.io/jjukku-quote/
 - 저장소: https://github.com/jjukkustudio/jjukku-quote
-- 만든 곳: Jjukku Studio (Jjukku Quote 프로젝트)
+- 만든 곳: Jjukku Studio (mallog 프로젝트)
 
 ## 화면
 
-첫 화면은 **로고 · 검색창 · 8개 이용 항목(8다리)** 순서입니다. 쭈꾸미 다리 8개에 맞춘 구성입니다.
+첫 화면은 **로고 · 검색창 · 8개 이용 항목(8다리)** 순서입니다. 문어 로고의 다리 8개에 맞춘 구성입니다.
 
 | # | 이용 항목 | 설명 |
 | --- | --- | --- |
