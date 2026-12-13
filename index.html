@@ -348,8 +348,8 @@
   .vgtrack i.off{background:color-mix(in srgb,var(--ink) 28%,var(--fill))}
 
   .vgstage{margin-top:14px}
-  .vgpair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:9px}
-  @media (min-width:480px){ .vgpair{gap:14px} }
+  .vgpair{--gap:9px;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+  @media (min-width:480px){ .vgpair{--gap:14px} }
   .vgcard{
     align-self:stretch;
     appearance:none;position:relative;display:flex;flex-direction:column;
@@ -395,8 +395,11 @@
   .vgcard.lo .vgthumb img{opacity:.5}
   .vgcard.lo .vgtitle{color:var(--ink2)}
   .vgvs{
-    position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;
-    display:grid;place-items:center;width:33px;height:33px;border-radius:50%;
+    position:absolute;left:50%;top:0;z-index:2;pointer-events:none;
+    width:33px;height:33px;margin-left:-16.5px;
+    /* 썸네일 높이의 절반 — 카드 폭의 9/16의 반, margin-top %는 컨테이너 폭 기준 */
+    margin-top:calc((100% - var(--gap)) * 0.140625 - 16.5px);
+    display:grid;place-items:center;border-radius:50%;
     background:var(--ink);color:var(--bg);
     font-size:10px;font-weight:800;letter-spacing:.04em;
     box-shadow:0 0 0 4px var(--bg);
