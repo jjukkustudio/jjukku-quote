@@ -351,6 +351,7 @@
   .vgpair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:9px}
   @media (min-width:480px){ .vgpair{gap:14px} }
   .vgcard{
+    align-self:stretch;
     appearance:none;position:relative;display:flex;flex-direction:column;
     margin:0;padding:0;overflow:hidden;text-align:left;cursor:pointer;
     background:var(--card);border:1px solid var(--line);border-radius:20px;
@@ -364,7 +365,7 @@
   .vgthumb{position:relative;display:block;aspect-ratio:16/9;background:var(--fill);overflow:hidden}
   .vgthumb img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .2s ease}
   .vgthumb img.fail{opacity:0}
-  .vgbody{display:block;padding:10px 11px 11px}
+  .vgbody{flex:1;display:block;padding:10px 11px 11px}
   .vgtitle{
     display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
     font-size:13px;font-weight:600;line-height:1.42;letter-spacing:-.025em;word-break:break-all;
@@ -417,7 +418,7 @@
 
   .vgdone{margin-top:14px;padding:26px 18px 20px;border:1px solid var(--line);border-radius:24px;background:var(--card);text-align:center;animation:vgpop .2s ease both}
   .vgdnum{margin:0;font-size:52px;font-weight:700;line-height:1.05;letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:var(--ink)}
-  .vgdnum span{margin-left:3px;font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--muted)}
+  .vgdnum span{margin-left:6px;font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--muted)}
   .vgdk{margin:9px 0 0;font-size:14px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
   .vgdm{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:15px}
   .vgdm i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);color:var(--muted)}
@@ -1873,10 +1874,10 @@
       vsEl.res.innerHTML = "<b>정답</b> — " + shortViews(hiV.views) + "로 더 많았어요" + diff;
       vsEl.sub.textContent = rankHi ? "이 영상은 침착맨 " + VSG.nVid + "편 중 조회수 " + rankHi + "위예요." : "";
     } else {
-      vsEl.res.innerHTML = "<b>오답</b> — ‘" + hiV.title + "’이 " + shortViews(hiV.views) + "로 더 많았어요" + diff;
+      vsEl.res.innerHTML = "<b>오답</b> — 정답은 ‘" + hiV.title + "’ " + shortViews(hiV.views) + ", 고른 영상은 " + shortViews(pickV.views) + diff;
       var rankPick = VSG.rank[pickV.id] || 0;
       vsEl.sub.textContent = (rankHi && rankPick)
-        ? "정답은 " + rankHi + "위, 고른 영상은 " + rankPick + "위예요."
+        ? "조회수로는 " + rankHi + "위와 " + rankPick + "위였어요."
         : "고른 영상은 " + shortViews(pickV.views) + "였어요.";
     }
     vsEl.feed.hidden = false;
@@ -1908,8 +1909,7 @@
     var total = VSG.sets.length;
     vsEl.stage.hidden = true;
     vsEl.done.hidden = false;
-    vsEl.doneNum.innerHTML = VSG.score + "<span>/ " + total + "</span>";
-    vsEl.doneK.textContent = total + "문제 중 " + VSG.score + "문제 정답!";
+    vsEl.doneNum.innerHTML = VSG.score + "<span>/ " + total + "</span>";    vsEl.doneK.textContent = total + "문제 중 " + VSG.score + "문제 정답!";
     vsEl.doneMsg.textContent = scoreMessage(VSG.score, total);
     vsEl.doneMarks.innerHTML = "";
     for (var i = 0; i < total; i++){
