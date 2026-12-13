@@ -297,13 +297,33 @@
     transition:transform .15s ease;
   }
   .rcard:active{transform:scale(.995)}
-  .rtop{display:flex;align-items:center;gap:8px}
+  .rtop{display:flex;align-items:center;gap:8px;min-height:23px}
   .rlbl{font-size:11px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
-  .rtime{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
-  .rq{margin:11px 0 0;font-size:21px;line-height:1.58;font-weight:600;letter-spacing:-.03em;word-break:break-word}
-  .rbot{display:flex;align-items:center;gap:6px;margin-top:13px}
-  .rsrc{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rbot .go{width:10px;height:10px;flex:none;margin-left:auto;color:var(--muted)}
+  .rtime{
+    margin-left:auto;display:inline-flex;align-items:center;gap:5px;
+    padding:4px 9px 4px 8px;border-radius:999px;
+    border:1px solid color-mix(in srgb, var(--ink) 20%, var(--line));
+    color:var(--ink);font-size:12px;font-weight:700;letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums;line-height:1.15;
+  }
+  .rtime[hidden]{display:none}
+  .rtime svg{width:7px;height:7px;flex:none}
+  .rq{margin:12px 0 0;font-size:21px;line-height:1.58;font-weight:600;letter-spacing:-.03em;word-break:break-word}
+  .rsrc{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+  .rsrc[hidden]{display:none}
+  .rwho{display:block;font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--muted)}
+  .rtitle{
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+    overflow:hidden;margin-top:4px;
+    font-size:13.5px;font-weight:600;line-height:1.45;letter-spacing:-.02em;color:var(--ink);
+  }
+  .rgo{
+    display:inline-flex;align-items:center;gap:5px;margin-top:11px;
+    padding:6px 11px 6px 10px;border-radius:999px;
+    border:1px solid color-mix(in srgb, var(--ink) 18%, var(--line));
+    color:var(--ink2);font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.1;
+  }
+  .rgo .go{width:9px;height:9px;flex:none;margin:0;color:var(--muted)}
   .row2{display:flex;gap:8px;margin-top:10px}
   .btn-dice{
     flex:1;display:block;height:50px;margin:0;
@@ -696,22 +716,26 @@
     <!-- ---------- 2. 랜덤 어록 ---------- -->
     <div class="pane" id="pane-random" hidden>
       <p class="plead" id="randomLead">말록이 자막에서 한 문장을 뽑았어요.</p>
-      <a class="rcard" id="rCard" href="#" rel="noopener">
+      <a class="rcard" id="rCard" href="#" target="_blank" rel="noopener">
         <div class="rtop">
           <span class="rlbl">랜덤 어록</span>
-          <span class="rtime" id="rTime"></span>
+          <span class="rtime" id="rTimeWrap" hidden><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.7 1.2 6.6 4l-4.9 2.8z" fill="currentColor"/></svg><span id="rTime"></span></span>
         </div>
         <p class="rq" id="rQuote"></p>
-        <div class="rbot">
-          <span class="rsrc" id="rSrc"></span>
-          <svg class="go" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.6 7.4L7.4 2.6M7.4 2.6H3.3M7.4 2.6v4.1" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="rsrc" id="rSrc" hidden>
+          <span class="rwho" id="rWho"></span>
+          <span class="rtitle" id="rTitle"></span>
+          <span class="rgo">
+            <span>이 장면 바로 보기</span>
+            <svg class="go" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.6 7.4L7.4 2.6M7.4 2.6H3.3M7.4 2.6v4.1" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
         </div>
       </a>
       <div class="row2">
         <button class="btn-dice" id="rRe" type="button">다시 뽑기</button>
         <button class="btn-dice ghost" id="rToCard" type="button">카드로 저장</button>
       </div>
-      <p class="pnote">카드를 누르면 유튜브에서 그 장면부터 재생돼요.</p>
+      <p class="pnote">영상 제목이나 시각을 누르면 유튜브에서 그 장면부터 재생돼요.</p>
     </div>
 
     <!-- ---------- 3. 단어 VS ---------- -->
@@ -954,7 +978,7 @@
     var ss = sec < 10 ? "0" + sec : "" + sec;
     return h ? (h + ":" + mm + ":" + ss) : (mm + ":" + ss);
   }
-  function ytUrl(o){ return "https://www.youtube.com/watch?v=" + o.v + "&t=" + o.t; }
+  function ytUrl(o){ return "https://www.youtube.com/watch?v=" + o.v + "&t=" + o.t + "s"; }
   function ytVidUrl(v){ return "https://www.youtube.com/watch?v=" + v.id; }
   function esc(s){
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1340,7 +1364,8 @@
   /* =========================================================
      2. 랜덤 어록
      ========================================================= */
-  var rCard = $("#rCard"), rQuote = $("#rQuote"), rSrc = $("#rSrc"), rTime = $("#rTime");
+  var rCard = $("#rCard"), rQuote = $("#rQuote"), rSrc = $("#rSrc"), rTime = $("#rTime"),
+      rTimeWrap = $("#rTimeWrap"), rWho = $("#rWho"), rTitle = $("#rTitle");
   var randomLead = $("#randomLead");
   var rrunning = false, lastPick = null, currentRandom = null;
 
@@ -1364,15 +1389,23 @@
     currentRandom = pick;
     if (!pick){
       rQuote.textContent = DB.error ? "자막을 불러오지 못했어요." : "자막을 불러오는 중이에요…";
-      rSrc.textContent = "";
+      rSrc.hidden = true;
+      rWho.textContent = "";
+      rTitle.textContent = "";
       rTime.textContent = "";
+      rTimeWrap.hidden = true;
       rCard.removeAttribute("href");
+      rCard.removeAttribute("title");
       return;
     }
     rQuote.textContent = pick.q;
-    rSrc.textContent = channelName(pick.ch) + " · " + pick.title;
+    rWho.textContent = channelName(pick.ch) || "유튜브";
+    rTitle.textContent = pick.title || "영상";
     rTime.textContent = fmtTime(pick.t);
+    rTimeWrap.hidden = false;
+    rSrc.hidden = false;
     rCard.href = ytUrl(pick);
+    rCard.title = "유튜브에서 " + fmtTime(pick.t) + "부터 재생";
     randomLead.textContent = "등록된 대사 " + QTS.length.toLocaleString() + "문장 중 한 문장을 뽑았어요.";
   }
 
